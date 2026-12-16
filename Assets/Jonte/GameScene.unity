@@ -278,7 +278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5076484507258936684, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Intensity
-      value: 28200.764
+      value: 26031.562
       objectReference: {fileID: 0}
     - target: {fileID: -5076484507258936684, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_AreaSize.x
@@ -314,7 +314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2601552257854514524, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Intensity
-      value: 28200.764
+      value: 24584.188
       objectReference: {fileID: 0}
     - target: {fileID: -2601552257854514524, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_AreaSize.x
@@ -402,7 +402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7694816581017465084, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Intensity
-      value: 28200.764
+      value: 29380.207
       objectReference: {fileID: 0}
     - target: {fileID: 7694816581017465084, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_AreaSize.x
