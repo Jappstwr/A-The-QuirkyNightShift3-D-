@@ -2,11 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using static UnityEngine.Rendering.HighDefinition.ScalableSettingLevelParameter;
 
 public class SoundMixerScript : MonoBehaviour
 {
     [SerializeField] private AudioMixer audioMixer;
 
+    private void Start()
+    {
+        audioMixer.SetFloat("MusicVolume", Mathf.Log10(0.2f) * 20);
+    }
     public void SetMasterVolume(float level)
     {
         audioMixer.SetFloat("MasterVolume", Mathf.Log10(level) * 20);

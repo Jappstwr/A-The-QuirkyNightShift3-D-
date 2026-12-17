@@ -6,14 +6,55 @@ public class SoundFXScript : MonoBehaviour
 
     [SerializeField] private AudioSource soundEffectObject;
 
+    public AudioSource computerSource;
+    public AudioSource ambienceSource;
+    public AudioSource flashlightSource;
+
+    public AudioClip computerLoop;
+    public AudioClip ambienceLoop;
+    public AudioClip flashlightLoop;
+
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
+    public void StopAmbience()
+    {
+        ambienceSource.Stop();
+    }
 
+    public void StartAmbience()
+    {
+        ambienceSource.Play();
+    }
+
+    public void StartFlashlight()
+    {
+        flashlightSource.Play();
+    }
+
+    public void StopFlashlight()
+    {
+        flashlightSource.Stop();
+    }
+
+    public void StartComputer()
+    {
+        computerSource.Play();
+    }
+
+    public void StopBreathing()
+    {
+        computerSource.Stop();
+    }
     public void PlaySoundEffect(AudioClip audioClip, float volume)
     {
         AudioSource audioSource = Instantiate(soundEffectObject);
@@ -27,10 +68,5 @@ public class SoundFXScript : MonoBehaviour
         float clipLength = audioSource.clip.length;
 
         Destroy(audioSource.gameObject, clipLength);
-    }
-
-    public void PlayLoop()
-    {
-
     }
 }
