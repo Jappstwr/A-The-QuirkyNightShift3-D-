@@ -1301,7 +1301,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1784536918}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SoundMixerScript, Assembly-CSharp
         m_MethodName: SetMusicVolume
         m_Mode: 0
@@ -3278,7 +3278,7 @@ AudioSource:
   m_GameObject: {fileID: 626106025}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7739795151910158689, guid: 00c09fbf407679b4a93218727dea562d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -4118,7 +4118,7 @@ AudioSource:
   m_GameObject: {fileID: 827289417}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7739795151910158689, guid: 00c09fbf407679b4a93218727dea562d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -4648,7 +4648,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1784536918}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SoundMixerScript, Assembly-CSharp
         m_MethodName: SetMasterVolume
         m_Mode: 0
@@ -5684,7 +5684,7 @@ GameObject:
   - component: {fileID: 1368983407}
   - component: {fileID: 1368983406}
   m_Layer: 0
-  m_Name: MusicManager
+  m_Name: MainMenuMusicManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5864,7 +5864,7 @@ AudioSource:
   m_GameObject: {fileID: 1425752851}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7739795151910158689, guid: 00c09fbf407679b4a93218727dea562d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -7222,7 +7222,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1671750572
 Transform:
   m_ObjectHideFlags: 0
@@ -9701,7 +9701,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1784536918}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SoundMixerScript, Assembly-CSharp
         m_MethodName: SetSoundFXVolume
         m_Mode: 0
@@ -9952,6 +9952,6 @@ SceneRoots:
   - {fileID: 868902646}
   - {fileID: 558801720}
   - {fileID: 1223681979}
-  - {fileID: 1784536919}
-  - {fileID: 409594752}
   - {fileID: 1368983407}
+  - {fileID: 409594752}
+  - {fileID: 1784536919}

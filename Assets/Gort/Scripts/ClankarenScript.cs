@@ -31,7 +31,7 @@ public class ClankarenScript : MonoBehaviour
     {
         currentState = ClankarenState.HiddenState;
         OpportunityTimer = OpportunityValue;
-        AILevel = 0;
+        AILevel = 5;
         CooldownTimer = 0;
     }
 

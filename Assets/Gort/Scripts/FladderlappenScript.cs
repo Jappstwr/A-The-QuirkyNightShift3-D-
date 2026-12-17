@@ -30,7 +30,7 @@ public class FladderlappenScript : MonoBehaviour
     {
         currentState = FladderlappenState.HiddenState;
         OpportunityTimer = OpportunityValue;
-        AILevel = 20;
+        AILevel = 5;
         CooldownTimer = 0;
     }
 

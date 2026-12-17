@@ -6168,9 +6168,9 @@ MonoBehaviour:
   ActivePosition: {fileID: 1014257957}
   OpportunityValue: 4.92
   OpportunityTimer: 0
-  CooldownValue: 0
+  CooldownValue: 20
   CooldownTimer: 0
-  JumpscareValue: 0
+  JumpscareValue: 2
   JumpscareTimer: 0
 --- !u!4 &619104737
 Transform:
@@ -10617,6 +10617,7 @@ MonoBehaviour:
   Cameras: []
   startingCameraIndex: 0
   isCameraOpen: 0
+  fusebox: {fileID: 0}
 --- !u!4 &1677247472
 Transform:
   m_ObjectHideFlags: 0
@@ -11488,6 +11489,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   soundEffectObject: {fileID: 2873808698605136375, guid: c2aeba1f0812e4f4a85c5c42ea555d19, type: 3}
+  computerSource: {fileID: 0}
+  ambienceSource: {fileID: 0}
+  flashlightSource: {fileID: 0}
+  computerLoop: {fileID: 0}
+  ambienceLoop: {fileID: 0}
+  flashlightLoop: {fileID: 0}
 --- !u!4 &1818598357
 Transform:
   m_ObjectHideFlags: 0
@@ -11808,7 +11815,7 @@ MonoBehaviour:
   OpportunityTimer: 0
   CooldownValue: 20
   CooldownTimer: 0
-  JumpscareValue: 0
+  JumpscareValue: 2
   JumpscareTimer: 0
 --- !u!4 &1887756113
 Transform:

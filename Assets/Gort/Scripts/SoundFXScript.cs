@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class SoundFXScript : MonoBehaviour
 {
@@ -25,6 +26,12 @@ public class SoundFXScript : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+    private void Start()
+    {
+        computerSource.clip = computerLoop;
+        ambienceSource.clip = ambienceLoop;
+        flashlightSource.clip = flashlightLoop;
     }
     public void StopAmbience()
     {
