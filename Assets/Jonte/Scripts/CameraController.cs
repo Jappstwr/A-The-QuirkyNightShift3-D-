@@ -19,9 +19,9 @@ public class CameraController : MonoBehaviour
 
     [Header("Camera State")]
     private int activeCamera = 0;
-    public bool isCameraOpen = false; 
+    public bool isCameraOpen = false;
 
-
+    [SerializeField] private FuseBox fusebox; 
 
     void Start()
     {
@@ -71,7 +71,9 @@ public class CameraController : MonoBehaviour
         }
 
         activeCamera = 0;
-        isCameraOpen = false; 
+        isCameraOpen = false;
     }
-  
+
+
+    //fusebox.DisableFuse("green");
 }
