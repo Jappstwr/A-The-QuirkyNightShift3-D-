@@ -1728,54 +1728,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4795878740105099555, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
   m_PrefabInstance: {fileID: 797243326}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &253654067
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 253654069}
-  - component: {fileID: 253654068}
-  m_Layer: 0
-  m_Name: CameraControllerAnim
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &253654068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 253654067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 617e214bba57f9b4686f92bebf54a26b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  Cameras: []
-  startingCameraIndex: 0
-  isCameraOpen: 0
-  fusebox: {fileID: 1703797826}
---- !u!4 &253654069
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 253654067}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.10696, y: 6.53186, z: 17.6219}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &257751261 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7944853256424733353, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -2339,7 +2291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1428.7651, y: 235.89336}
+  m_AnchoredPosition: {x: 1428.7651, y: 235.89337}
   m_SizeDelta: {x: 79.0481, y: 59.907}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &303278559
@@ -3081,7 +3033,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: -0.008607705, z: 0}
 --- !u!23 &386552200
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3903,7 +3855,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1749.5065, y: 388.49908}
+  m_AnchoredPosition: {x: 1749.5066, y: 388.49908}
   m_SizeDelta: {x: 77.0388, y: 57.2279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &491077336
@@ -5020,7 +4972,7 @@ GameObject:
   - component: {fileID: 675084219}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5088,6 +5040,7 @@ MonoBehaviour:
   _jumpForce: 8
   _gravity: 20
   canMove: 1
+  cameraScript: {fileID: 2122591981}
   currentMoveSpeed: 0
 --- !u!143 &675084222
 CharacterController:
@@ -5107,7 +5060,7 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 2.5
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -8245,6 +8198,32 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3325776505655643356, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &948034857 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ad91ca7af6728f4eb023ee832dfd247, type: 3}
+  m_PrefabInstance: {fileID: 1935409355}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &948034861
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948034857}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.032753136, y: 0.013868949, z: 0.023342412}
+  m_Center: {x: -0.0035579205, y: -0.0033632708, z: -0.00060041575}
 --- !u!1 &958833363
 GameObject:
   m_ObjectHideFlags: 0
@@ -8590,7 +8569,8 @@ MonoBehaviour:
   E: {fileID: 497034414}
   fb: {fileID: 1703797826}
   ventLight: {fileID: 1796704509}
-  cameraController: {fileID: 253654068}
+  cameraController: {fileID: 2122591981}
+  flashlight: {fileID: 8300000, guid: 763c9f6c77a281649af37401277abf5a, type: 3}
 --- !u!65 &964488255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10107,7 +10087,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1133.8651, y: 83.39339}
+  m_AnchoredPosition: {x: 1133.8651, y: 83.39337}
   m_SizeDelta: {x: 67.9913, y: 53.6613}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1250106085
@@ -11077,7 +11057,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1621.5692, y: 512.471}
+  m_AnchoredPosition: {x: 1621.5691, y: 512.47107}
   m_SizeDelta: {x: 83.9828, y: 55.4165}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1354694848
@@ -15076,10 +15056,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Old_TV
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4ad91ca7af6728f4eb023ee832dfd247, type: 3}
+      propertyPath: m_TagString
+      value: Monitor
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ad91ca7af6728f4eb023ee832dfd247, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 948034861}
   m_SourcePrefab: {fileID: 100100000, guid: 4ad91ca7af6728f4eb023ee832dfd247, type: 3}
 --- !u!1 &1945723026 stripped
 GameObject:
@@ -16388,7 +16375,11 @@ MonoBehaviour:
     cameraRoom: CAM 06
   startingCameraIndex: 0
   isCameraOpen: 0
-  fusebox: {fileID: 0}
+  fusebox: {fileID: 1703797826}
+  CamerassssHolder: {fileID: 2095525978}
+  Interact: {fileID: 964488251}
+  E: {fileID: 497034412}
+  CrossHair: {fileID: 1331068961}
 --- !u!1 &2124731185 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4406072908233387757, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -16683,7 +16674,6 @@ SceneRoots:
   - {fileID: 2030907840}
   - {fileID: 401962346}
   - {fileID: 675084223}
-  - {fileID: 253654069}
   - {fileID: 797243326}
   - {fileID: 146946275}
   - {fileID: 1839008680}

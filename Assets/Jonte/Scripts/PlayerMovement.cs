@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Script")]
     public bool canMove = true;
+    public CameraController cameraScript; 
 
 
     [Header("Input system + Camera Settings")]
@@ -36,6 +37,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (cameraScript.isCameraOpen)
+        {
+            return; 
+        }
+
         Vector2 moveVector = _moveInput.ReadValue<Vector2>();
 
         //bool isMoving = moveVector.magnitude > 0.01f;
