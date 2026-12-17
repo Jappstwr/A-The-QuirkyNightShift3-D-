@@ -14,8 +14,6 @@ public class Interact : MonoBehaviour
     public GameObject ventLight;
     public CameraController cameraController;
 
-    public AudioClip flashlight;
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("RedFuse") ||
@@ -76,13 +74,11 @@ public class Interact : MonoBehaviour
 
             ventButtonAnimator.SetBool("Pressed", pressed);
             ventLight.SetActive(pressed);
-           // SoundFXScript.Instance.StartFlashlight();
         }
         else
         {
             ventButtonAnimator.SetBool("Pressed", false);
             ventLight.SetActive(false);
-            //SoundFXScript.Instance.StopFlashlight();
         }
 
         //drop

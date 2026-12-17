@@ -1,18 +1,11 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class SoundFXScript : MonoBehaviour
 {
     public static SoundFXScript Instance;
 
     [SerializeField] private AudioSource soundEffectObject;
-
-    public AudioSource computerSource;
-    public AudioSource ambienceSource;
-    public AudioSource flashlightSource;
-
-    public AudioClip computerLoop;
-    public AudioClip ambienceLoop;
-    public AudioClip flashlightLoop;
 
     private void Awake()
     {
@@ -25,35 +18,6 @@ public class SoundFXScript : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-    public void StopAmbience()
-    {
-        ambienceSource.Stop();
-    }
-
-    public void StartAmbience()
-    {
-        ambienceSource.Play();
-    }
-
-    public void StartFlashlight()
-    {
-        flashlightSource.Play();
-    }
-
-    public void StopFlashlight()
-    {
-        flashlightSource.Stop();
-    }
-
-    public void StartComputer()
-    {
-        computerSource.Play();
-    }
-
-    public void StopBreathing()
-    {
-        computerSource.Stop();
     }
     public void PlaySoundEffect(AudioClip audioClip, float volume)
     {
