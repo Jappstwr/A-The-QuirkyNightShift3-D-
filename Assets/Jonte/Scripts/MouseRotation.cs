@@ -29,6 +29,7 @@ public class MouseRotation : MonoBehaviour
         if (camScript.isCameraOpen)
         {
             Cursor.lockState = CursorLockMode.Confined; // maybe i dont know... 
+            return;
         }
         else
         {

@@ -14,8 +14,6 @@ public class Interact : MonoBehaviour
     public GameObject ventLight;
     public CameraController cameraController;
 
-    public AudioClip flashlight;
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("RedFuse") ||
@@ -76,13 +74,11 @@ public class Interact : MonoBehaviour
 
             ventButtonAnimator.SetBool("Pressed", pressed);
             ventLight.SetActive(pressed);
-           // SoundFXScript.Instance.StartFlashlight();
         }
         else
         {
             ventButtonAnimator.SetBool("Pressed", false);
             ventLight.SetActive(false);
-            //SoundFXScript.Instance.StopFlashlight();
         }
 
         //drop
@@ -177,6 +173,7 @@ public class Interact : MonoBehaviour
                 {
                     currentObject.GetComponent<MeshRenderer>().enabled = true;
                     FuseBoxCanUse(i);
+                    cameraController.RepairCameraForFuse(GetFuseColor(i));
                     fuses[i].SetActive(false);
                     return;
                 }
@@ -201,5 +198,16 @@ public class Interact : MonoBehaviour
             fb.canUseYellow = true;
         else if (i == 4)
             fb.canUsePink = true;
+    }
+
+    private string GetFuseColor(int i)
+    {
+        if (i == 0) return "red";
+        if (i == 1) return "green";
+        if (i == 2) return "blue";
+        if (i == 3) return "yellow";
+        if (i == 4) return "pink";
+
+        return "";
     }
 }
