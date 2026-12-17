@@ -13,19 +13,29 @@ public class MouseRotation : MonoBehaviour
 
     float rotationX;
 
+    [SerializeField] private CameraController camScript; 
 
 
     void Start()
     {
         playerInput = GetComponent<PlayerInput>();
         rotationAction = playerInput.actions.FindAction("Look");
-        Cursor.lockState = CursorLockMode.Locked;
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector2 mouseDelta = rotationAction.ReadValue<Vector2>();
+        if (camScript.isCameraOpen)
+        {
+            Cursor.lockState = CursorLockMode.Confined; // maybe i dont know... 
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+
+            Vector2 mouseDelta = rotationAction.ReadValue<Vector2>();
 
         transform.Rotate(Vector3.up * mouseDelta.x * sensitivity);
 
