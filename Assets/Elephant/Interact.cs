@@ -10,6 +10,7 @@ public class Interact : MonoBehaviour
     public Animator ventButtonAnimator;
     private Collider currentObject;
     public TextMeshProUGUI E;
+    public FuseBox fb;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -157,6 +158,7 @@ public class Interact : MonoBehaviour
                 if (i == Index)
                 {
                     currentObject.GetComponent<MeshRenderer>().enabled = true;
+                    FuseBoxCanUse(i);
                     fuses[i].SetActive(false);
                     return;
                 }
@@ -167,5 +169,19 @@ public class Interact : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void FuseBoxCanUse(int i)
+    {
+        if (i == 0)
+            fb.canUseRed = true;
+        else if (i == 1)
+            fb.canUseGreen = true;
+        else if (i == 2)
+            fb.canUseBlue = true;
+        else if (i == 3)
+            fb.canUseYellow = true;
+        else if (i == 4)
+            fb.canUsePink = true;
     }
 }

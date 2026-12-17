@@ -1910,6 +1910,30 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1716842359454501035, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!114 &381794206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125593986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67449fb027b4c1643a04a12efeefc5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  fuses:
+  - {fileID: 1125593751}
+  - {fileID: 1125593750}
+  - {fileID: 1125593749}
+  - {fileID: 1125593748}
+  - {fileID: 1125593747}
+  canUseRed: 1
+  canUseGreen: 1
+  canUseBlue: 1
+  canUseYellow: 1
+  canUsePink: 1
+  canUseBools: 
 --- !u!1 &398051670
 GameObject:
   m_ObjectHideFlags: 0
@@ -6210,6 +6234,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArcadeHallwayCam05
       objectReference: {fileID: 0}
+    - target: {fileID: -4718040791104185828, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -4133703932355585839, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
       value: FuseBox
@@ -6285,6 +6313,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
       value: OfficeBuildingQNS3Updated
+      objectReference: {fileID: 0}
+    - target: {fileID: 1746654310787607633, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2018741789403042995, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
@@ -6605,6 +6637,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -4133703932355585839, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 634620286}
+    - targetCorrespondingSourceObject: {fileID: -4133703932355585839, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381794206}
     - targetCorrespondingSourceObject: {fileID: 7333631254909853010, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 608394372}
@@ -12174,6 +12209,7 @@ MonoBehaviour:
   fuseBoxAnimator: {fileID: 1416607736}
   ventButtonAnimator: {fileID: 132937943}
   E: {fileID: 1546671640}
+  fb: {fileID: 381794206}
 --- !u!54 &1758583371
 Rigidbody:
   m_ObjectHideFlags: 0
