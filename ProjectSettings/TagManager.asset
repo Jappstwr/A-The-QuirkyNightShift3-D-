@@ -3,7 +3,12 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - RedFuse
+  - GreenFuse
+  - BlueFuse
+  - YellowFuse
+  - PinkFuse
   layers:
   - Default
   - TransparentFX
