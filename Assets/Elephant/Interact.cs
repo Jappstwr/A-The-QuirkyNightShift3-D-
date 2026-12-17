@@ -11,6 +11,8 @@ public class Interact : MonoBehaviour
     private Collider currentObject;
     public TextMeshProUGUI E;
     public FuseBox fb;
+    public GameObject ventLight;
+    public CameraController cameraController;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -20,7 +22,8 @@ public class Interact : MonoBehaviour
             other.CompareTag("YellowFuse") ||
             other.CompareTag("PinkFuse") ||
             other.CompareTag("FuseBoxLid") ||
-            other.CompareTag("VentButton"))
+            other.CompareTag("VentButton") ||
+            other.CompareTag("Monitor"))
         {
             currentObject = other;
             E.gameObject.SetActive(true);
@@ -60,18 +63,22 @@ public class Interact : MonoBehaviour
     {
         // VENT BUTTON - HOLD
         bool holdingE = Keyboard.current != null &&
-                        Keyboard.current.eKey.isPressed;
+                Keyboard.current.eKey.isPressed;
 
         bool holdingMouse = Mouse.current != null &&
                             Mouse.current.leftButton.isPressed;
 
         if (currentObject != null && currentObject.CompareTag("VentButton"))
         {
-            ventButtonAnimator.SetBool("Pressed", holdingE || holdingMouse);
+            bool pressed = holdingE || holdingMouse;
+
+            ventButtonAnimator.SetBool("Pressed", pressed);
+            ventLight.SetActive(pressed);
         }
         else
         {
             ventButtonAnimator.SetBool("Pressed", false);
+            ventLight.SetActive(false);
         }
 
         //drop
@@ -126,6 +133,9 @@ public class Interact : MonoBehaviour
 
         else if (currentObject.CompareTag("PinkFuseinBox"))
             PlaceFuse(4);
+
+        else if (currentObject.CompareTag("Monitor"))
+            cameraController.isCameraOpen = true;
 
         else if (currentObject.CompareTag("VentButton"))
         {
