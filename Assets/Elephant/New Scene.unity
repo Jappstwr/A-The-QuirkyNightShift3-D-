@@ -3721,6 +3721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cameraTransform: {fileID: 121890569}
   sensitivity: 0.15
+  camScript: {fileID: 1819847541}
 --- !u!114 &653404410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6112,6 +6113,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -16.0337
       objectReference: {fileID: 0}
+    - target: {fileID: -5546747315237514756, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Name
+      value: YellowFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: -5546747315237514756, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
+      value: YellowFuseinBox
+      objectReference: {fileID: 0}
     - target: {fileID: -5076484507258936684, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Range
       value: 300
@@ -6159,6 +6168,10 @@ PrefabInstance:
     - target: {fileID: -4053702033807703481, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
       value: CameraRotation
+      objectReference: {fileID: 0}
+    - target: {fileID: -2936978428703597740, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.153921
       objectReference: {fileID: 0}
     - target: {fileID: -2914413575082383075, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
@@ -6228,6 +6241,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CamRotation
       objectReference: {fileID: 0}
+    - target: {fileID: 2286558190182361119, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2303480242577709337, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Range
       value: 300
@@ -6263,6 +6280,26 @@ PrefabInstance:
     - target: {fileID: 2599937705895493121, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_LocalPosition.z
       value: 20.6599
+      objectReference: {fileID: 0}
+    - target: {fileID: 2800250516343163423, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Name
+      value: RedFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 2800250516343163423, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
+      value: RedFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 3280927520727180574, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3849762623622064168, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Name
+      value: GreenFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 3849762623622064168, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
+      value: GreenFuseinBox
       objectReference: {fileID: 0}
     - target: {fileID: 5194334309628646677, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
@@ -6308,8 +6345,32 @@ PrefabInstance:
       propertyPath: m_BoundingSphereOverride.w
       value: 301.93674
       objectReference: {fileID: 0}
+    - target: {fileID: 6512510688612296998, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Name
+      value: BlueFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6512510688612296998, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
+      value: BlueFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6919683763462532184, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Name
+      value: PinkFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6919683763462532184, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
+      value: PinkFuseinBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6944656104360116776, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7333631254909853010, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
+      value: FuseBoxLid
+      objectReference: {fileID: 0}
+    - target: {fileID: 7333631254909853010, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_TagString
       value: FuseBoxLid
       objectReference: {fileID: 0}
     - target: {fileID: 7537016969628400175, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -6351,6 +6412,10 @@ PrefabInstance:
     - target: {fileID: 7944853256424733353, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
       value: CameraRotation
+      objectReference: {fileID: 0}
+    - target: {fileID: 8089062573417005363, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8700725330082129686, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
       propertyPath: m_Name
@@ -11841,6 +11906,7 @@ MonoBehaviour:
   - {fileID: 802643379}
   - {fileID: 199097402}
   - {fileID: 1663448232}
+  fuseBoxAnimator: {fileID: 1416607736}
 --- !u!54 &1758583371
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12305,12 +12371,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617e214bba57f9b4686f92bebf54a26b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cam01: {fileID: 0}
-  cam02: {fileID: 0}
-  cam03: {fileID: 0}
-  cam04: {fileID: 0}
-  cam05: {fileID: 0}
-  cam06: {fileID: 0}
+  Cameras: []
+  startingCameraIndex: 0
+  isCameraOpen: 0
 --- !u!4 &1819847542
 Transform:
   m_ObjectHideFlags: 0
