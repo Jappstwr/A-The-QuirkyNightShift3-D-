@@ -71,9 +71,10 @@ public class CameraController : MonoBehaviour
             {
                 cam.camera.enabled = false; 
                 Cameras[activeCamera].camera.gameObject.SetActive(false);
+
                 CamerassssHolder.gameObject.SetActive(false);
                 Interact.gameObject.SetActive(true);
-                E.gameObject.SetActive(true);
+                //E.gameObject.SetActive(true);
                 CrossHair.gameObject.SetActive(true);
             }
         }

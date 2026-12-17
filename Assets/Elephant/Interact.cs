@@ -76,13 +76,13 @@ public class Interact : MonoBehaviour
 
             ventButtonAnimator.SetBool("Pressed", pressed);
             ventLight.SetActive(pressed);
-            SoundFXScript.Instance.StartFlashlight();
+           // SoundFXScript.Instance.StartFlashlight();
         }
         else
         {
             ventButtonAnimator.SetBool("Pressed", false);
             ventLight.SetActive(false);
-            SoundFXScript.Instance.StopFlashlight();
+            //SoundFXScript.Instance.StopFlashlight();
         }
 
         //drop
@@ -139,7 +139,11 @@ public class Interact : MonoBehaviour
             PlaceFuse(4);
 
         else if (currentObject.CompareTag("Monitor"))
+        {
             cameraController.isCameraOpen = true;
+            cameraController.OpenCameras(); 
+        }
+           
 
         else if (currentObject.CompareTag("VentButton"))
         {
