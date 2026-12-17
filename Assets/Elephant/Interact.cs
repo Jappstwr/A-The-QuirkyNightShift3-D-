@@ -1,80 +1,170 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Interact : MonoBehaviour
 {
     public GameObject[] fuses;
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.CompareTag("RedFuse"))
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                for (int i = 0; i < fuses.Length; i++)
-                {
-                    fuses[i].SetActive(false);
-                }
-                fuses[0].SetActive(true);
-            }
-        }
-        else if (other.CompareTag("GreenFuse"))
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                for (int i = 0; i < fuses.Length; i++)
-                {
-                    fuses[i].SetActive(false);
-                }
-                fuses[1].SetActive(true);
-            }
-        }
-        else if (other.CompareTag("BlueFuse"))
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                for (int i = 0; i < fuses.Length; i++)
-                {
-                    fuses[i].SetActive(false);
-                }
-                fuses[2].SetActive(true);
-            }
-        }
-        else if (other.CompareTag("YellowFuse"))
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                for (int i = 0; i < fuses.Length; i++)
-                {
-                    fuses[i].SetActive(false);
-                }
-                fuses[3].SetActive(true);
-            }
-        }
-        else if (other.CompareTag("PinkFuse"))
-        {
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                for (int i = 0; i < fuses.Length; i++)
-                {
-                    fuses[i].SetActive(false);
-                }
-                fuses[4].SetActive(true);
-            }
-        }
-        else if (other.CompareTag("FuseBoxLid"))
-        {
+    public Animator fuseBoxAnimator;
+    public Animator ventButtonAnimator;
+    private Collider currentObject;
+    public TextMeshProUGUI E;
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("RedFuse") ||
+            other.CompareTag("GreenFuse") ||
+            other.CompareTag("BlueFuse") ||
+            other.CompareTag("YellowFuse") ||
+            other.CompareTag("PinkFuse") ||
+            other.CompareTag("FuseBoxLid") ||
+            other.CompareTag("VentButton"))
+        {
+            currentObject = other;
+            E.gameObject.SetActive(true);
+        }
+        else if (other.CompareTag("RedFuseinBox") ||
+            other.CompareTag("GreenFuseinBox") ||
+            other.CompareTag("BlueFuseinBox") ||
+            other.CompareTag("YellowFuseinBox") ||
+            other.CompareTag("PinkFuseinBox"))
+        {
+            if (fuseBoxAnimator.GetBool("Open"))
+            {
+                currentObject = other;
+                for (int i = 0; i < fuses.Length; i++)
+                {
+                    if (fuses[i].activeSelf && !currentObject.GetComponent<MeshRenderer>().enabled)
+                    {
+                        E.gameObject.SetActive(true);
+                        break;
+                    }
+                }
+            }
+        }
+            
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (currentObject == other)
+        {
+            currentObject = null;
+            E.gameObject.SetActive(false);
         }
     }
 
     private void Update()
     {
-        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+        // VENT BUTTON - HOLD
+        bool holdingE = Keyboard.current != null &&
+                        Keyboard.current.eKey.isPressed;
+
+        bool holdingMouse = Mouse.current != null &&
+                            Mouse.current.leftButton.isPressed;
+
+        if (currentObject != null && currentObject.CompareTag("VentButton"))
+        {
+            ventButtonAnimator.SetBool("Pressed", holdingE || holdingMouse);
+        }
+        else
+        {
+            ventButtonAnimator.SetBool("Pressed", false);
+        }
+
+        //drop
+        if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             for (int i = 0; i < fuses.Length; i++)
             {
-                fuses[i].SetActive(false);
+                fuses[i].gameObject.SetActive(false);
+            }
+        }
+
+
+        //interact
+        if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+                return;
+        }
+
+        if (currentObject == null)
+            return;
+
+        if (currentObject.CompareTag("RedFuse"))
+            SelectFuse(0);
+
+        else if (currentObject.CompareTag("GreenFuse"))
+            SelectFuse(1);
+
+        else if (currentObject.CompareTag("BlueFuse"))
+            SelectFuse(2);
+
+        else if (currentObject.CompareTag("YellowFuse"))
+            SelectFuse(3);
+
+        else if (currentObject.CompareTag("PinkFuse"))
+            SelectFuse(4);
+
+        else if (currentObject.CompareTag("FuseBoxLid"))
+            ToggleFuseBox();
+
+        else if (currentObject.CompareTag("RedFuseinBox"))
+            PlaceFuse(0);
+
+        else if (currentObject.CompareTag("GreenFuseinBox"))
+            PlaceFuse(1);
+
+        else if (currentObject.CompareTag("BlueFuseinBox"))
+            PlaceFuse(2);
+
+        else if (currentObject.CompareTag("YellowFuseinBox"))
+            PlaceFuse(3);
+
+        else if (currentObject.CompareTag("PinkFuseinBox"))
+            PlaceFuse(4);
+
+        else if (currentObject.CompareTag("VentButton"))
+        {
+            ventButtonAnimator.SetBool("Pressed", true);
+        }
+    }
+
+    private void SelectFuse(int index)
+    {
+        for (int i = 0; i < fuses.Length; i++)
+        {
+            fuses[i].SetActive(false);
+        }
+
+        fuses[index].SetActive(true);
+    }
+
+    private void ToggleFuseBox()
+    {
+        bool isOpen = fuseBoxAnimator.GetBool("Open");
+        fuseBoxAnimator.SetBool("Open", !isOpen);
+    }
+
+    private void PlaceFuse(int Index)
+    {
+        for (int i = 0; i < fuses.Length; i++)
+        {
+            if (fuses[i].activeSelf && !currentObject.GetComponent<MeshRenderer>().enabled)
+            {
+                if (i == Index)
+                {
+                    currentObject.GetComponent<MeshRenderer>().enabled = true;
+                    fuses[i].SetActive(false);
+                    return;
+                }
+                else
+                {
+                    //boom
+                    fuses[i].SetActive(false);
+                }
             }
         }
     }

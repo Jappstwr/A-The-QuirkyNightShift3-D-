@@ -9,6 +9,13 @@ TagManager:
   - BlueFuse
   - YellowFuse
   - PinkFuse
+  - FuseBoxLid
+  - RedFuseinBox
+  - GreenFuseinBox
+  - BlueFuseinBox
+  - YellowFuseinBox
+  - PinkFuseinBox
+  - VentButton
   layers:
   - Default
   - TransparentFX
