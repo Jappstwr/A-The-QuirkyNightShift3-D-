@@ -14,6 +14,8 @@ public class Interact : MonoBehaviour
     public GameObject ventLight;
     public CameraController cameraController;
 
+    public AudioSource fleshlight;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("RedFuse") ||
@@ -74,11 +76,13 @@ public class Interact : MonoBehaviour
 
             ventButtonAnimator.SetBool("Pressed", pressed);
             ventLight.SetActive(pressed);
+            fleshlight.volume = pressed ? 1f : 0f;
         }
         else
         {
             ventButtonAnimator.SetBool("Pressed", false);
             ventLight.SetActive(false);
+            fleshlight.volume = 0f;
         }
 
         //drop
