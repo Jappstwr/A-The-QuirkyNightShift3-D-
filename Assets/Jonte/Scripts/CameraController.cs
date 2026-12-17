@@ -1,6 +1,7 @@
 using System;
 using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.Rendering;
 using static CameraController;
 
 public class CameraController : MonoBehaviour
@@ -17,7 +18,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private int startingCameraIndex = 0;
 
     [Header("Camera State")]
-    private int activeCamera = -1;
+    private int activeCamera = 0;
     public bool isCameraOpen = false; 
 
 
@@ -26,7 +27,7 @@ public class CameraController : MonoBehaviour
     {
         CloseCameras();
 
-        SwitchCameras(startingCameraIndex); 
+        //SwitchCameras(startingCameraIndex); 
     }
 
     // Update is called once per frame
@@ -43,14 +44,20 @@ public class CameraController : MonoBehaviour
 
         if (activeCamera >= 0)
         {
-            Cameras[activeCamera].camera.enabled = false; 
+            Cameras[activeCamera].camera.enabled = false;
+            Cameras[activeCamera].camera.gameObject.SetActive(false);
         }
 
         activeCamera = cameraIndex;
+        activeCamera = cameraIndex;
+
+        Cameras[activeCamera].camera.gameObject.SetActive(true);
         Cameras[activeCamera].camera.enabled = true;
 
-        isCameraOpen = true; 
+        isCameraOpen = true;
+        Debug.Log("Camera opened: " + Cameras[activeCamera].cameraRoom);
 
+        
     }
     public void CloseCameras()
     {
@@ -59,10 +66,11 @@ public class CameraController : MonoBehaviour
             if (cam.camera != null)
             {
                 cam.camera.enabled = false; 
+                Cameras[activeCamera].camera.gameObject.SetActive(false);
             }
         }
 
-        activeCamera = -1;
+        activeCamera = 0;
         isCameraOpen = false; 
     }
   
