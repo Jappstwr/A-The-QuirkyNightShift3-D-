@@ -10,7 +10,35 @@ public class FuseBox : MonoBehaviour
     public bool canUseBlue = true;
     public bool canUseYellow = true;
     public bool canUsePink = true;
+    public bool CanUseFuse(string color)
+    {
+        if (color == "red")
+        {
+            return canUseRed;
+        }
 
+        if (color == "green")
+        {
+            return canUseGreen;
+        }
+
+        if (color == "blue")
+        {
+            return canUseBlue;
+        }
+
+        if (color == "yellow")
+        {
+            return canUseYellow;
+        }
+
+        if (color == "pink")
+        {
+            return canUsePink;
+        }
+
+        return false;
+    }
     public void DisableFuse(string color)
     {
         if (color == "red")
@@ -38,5 +66,36 @@ public class FuseBox : MonoBehaviour
             fuses[4].GetComponent<MeshRenderer>().enabled = false;
             canUseBlue = false;
         }
+    }
+
+    public void EnableFuse(string color)
+    {
+        if (color == "red")
+        {
+            canUseRed = true;
+            fuses[0].GetComponent<MeshRenderer>().enabled = true;
+        }
+        else if (color == "green")
+        {
+            canUseGreen = true;
+            fuses[1].GetComponent<MeshRenderer>().enabled = true;
+        }
+        else if (color == "blue")
+        {
+            canUseBlue = true;
+            fuses[2].GetComponent<MeshRenderer>().enabled = true;
+        }
+        else if (color == "yellow")
+        {
+            canUseYellow = true;
+            fuses[3].GetComponent<MeshRenderer>().enabled = true;
+        }
+        else if (color == "pink")
+        {
+            canUsePink = true;
+            fuses[4].GetComponent<MeshRenderer>().enabled = true;
+        }
+
+        Debug.Log(color + " fuse enabled!");
     }
 }
