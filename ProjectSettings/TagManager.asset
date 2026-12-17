@@ -16,6 +16,7 @@ TagManager:
   - YellowFuseinBox
   - PinkFuseinBox
   - VentButton
+  - Monitor
   layers:
   - Default
   - TransparentFX
