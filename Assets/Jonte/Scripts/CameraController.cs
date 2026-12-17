@@ -21,7 +21,11 @@ public class CameraController : MonoBehaviour
     private int activeCamera = 0;
     public bool isCameraOpen = false;
 
-    [SerializeField] private FuseBox fusebox; 
+    [SerializeField] private FuseBox fusebox;
+    public GameObject CamerassssHolder;
+    public GameObject Interact;
+    public GameObject E;
+    public GameObject CrossHair;
 
     void Start()
     {
@@ -67,6 +71,10 @@ public class CameraController : MonoBehaviour
             {
                 cam.camera.enabled = false; 
                 Cameras[activeCamera].camera.gameObject.SetActive(false);
+                CamerassssHolder.gameObject.SetActive(false);
+                Interact.gameObject.SetActive(true);
+                E.gameObject.SetActive(true);
+                CrossHair.gameObject.SetActive(true);
             }
         }
 
@@ -74,6 +82,13 @@ public class CameraController : MonoBehaviour
         isCameraOpen = false;
     }
 
-
+    public void OpenCameras()
+    {
+        CamerassssHolder.gameObject.SetActive(true);
+        SwitchCameras(startingCameraIndex);
+        Interact.gameObject.SetActive(false);
+        E.gameObject.SetActive(false);
+        CrossHair.gameObject.SetActive(false);
+    }
     //fusebox.DisableFuse("green");
 }
