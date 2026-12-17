@@ -29,10 +29,6 @@ public class ClankarenScript : MonoBehaviour
     public float JumpscareTimer;
     void Start()
     {
-        SoundFXScript.Instance.StartFlashlight();
-        SoundFXScript.Instance.StartAmbience();
-        SoundFXScript.Instance.StartComputer();
-
         currentState = ClankarenState.HiddenState;
         OpportunityTimer = OpportunityValue;
         AILevel = 5;
