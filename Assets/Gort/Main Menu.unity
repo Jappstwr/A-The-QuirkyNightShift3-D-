@@ -1297,7 +1297,7 @@ MonoBehaviour:
   m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.191
+  m_Value: 0.2
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -1903,7 +1903,7 @@ RectTransform:
   m_Father: {fileID: 917353026}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.19091909, y: 1}
+  m_AnchorMax: {x: 0.19992, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2581,7 +2581,7 @@ MonoBehaviour:
   maxRestValue: 12.5
   minRestValue: 7.5
   ActiveTimer: 0
-  maxActiveValue: 5
+  maxActiveValue: 3.5
   minActiveValue: 2
   FlickerTimer: 0
   maxFlickerValue: 0.5
@@ -6279,8 +6279,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1620873320}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.19091909, y: 0}
-  m_AnchorMax: {x: 0.19091909, y: 1}
+  m_AnchorMin: {x: 0.19992, y: 0}
+  m_AnchorMax: {x: 0.19992, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8671,7 +8671,7 @@ Light:
   m_LightShadowCasterMode: 2
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
-  m_ColorTemperature: 6570
+  m_ColorTemperature: 8913
   m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 6.7e-44, z: 0, w: 6.7e-44}
   m_UseBoundingSphereOverride: 0
@@ -9089,7 +9089,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData
   clearColorMode: 1
-  backgroundColorHDR: {r: 0.028301895, g: 0.028301895, b: 0.028301895, a: 0}
+  backgroundColorHDR: {r: 0.009433985, g: 0.009433985, b: 0.009433985, a: 0}
   clearDepth: 1
   volumeLayerMask:
     serializedVersion: 2

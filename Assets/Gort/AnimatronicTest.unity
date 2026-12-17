@@ -5957,6 +5957,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cameraTransform: {fileID: 115046201}
   sensitivity: 0.15
+  camScript: {fileID: 1677247471}
 --- !u!114 &595813532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10613,12 +10614,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 617e214bba57f9b4686f92bebf54a26b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cam01: {fileID: 0}
-  cam02: {fileID: 0}
-  cam03: {fileID: 0}
-  cam04: {fileID: 0}
-  cam05: {fileID: 0}
-  cam06: {fileID: 0}
+  Cameras: []
+  startingCameraIndex: 0
+  isCameraOpen: 0
 --- !u!4 &1677247472
 Transform:
   m_ObjectHideFlags: 0
