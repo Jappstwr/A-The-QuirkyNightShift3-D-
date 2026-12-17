@@ -15,6 +15,7 @@ TagManager:
   - BlueFuseinBox
   - YellowFuseinBox
   - PinkFuseinBox
+  - VentButton
   layers:
   - Default
   - TransparentFX

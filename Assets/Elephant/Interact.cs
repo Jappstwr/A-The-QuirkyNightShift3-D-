@@ -7,6 +7,7 @@ public class Interact : MonoBehaviour
 {
     public GameObject[] fuses;
     public Animator fuseBoxAnimator;
+    public Animator ventButtonAnimator;
     private Collider currentObject;
     public TextMeshProUGUI E;
 
@@ -17,7 +18,8 @@ public class Interact : MonoBehaviour
             other.CompareTag("BlueFuse") ||
             other.CompareTag("YellowFuse") ||
             other.CompareTag("PinkFuse") ||
-            other.CompareTag("FuseBoxLid"))
+            other.CompareTag("FuseBoxLid") ||
+            other.CompareTag("VentButton"))
         {
             currentObject = other;
             E.gameObject.SetActive(true);
@@ -55,6 +57,22 @@ public class Interact : MonoBehaviour
 
     private void Update()
     {
+        // VENT BUTTON - HOLD
+        bool holdingE = Keyboard.current != null &&
+                        Keyboard.current.eKey.isPressed;
+
+        bool holdingMouse = Mouse.current != null &&
+                            Mouse.current.leftButton.isPressed;
+
+        if (currentObject != null && currentObject.CompareTag("VentButton"))
+        {
+            ventButtonAnimator.SetBool("Pressed", holdingE || holdingMouse);
+        }
+        else
+        {
+            ventButtonAnimator.SetBool("Pressed", false);
+        }
+
         //drop
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
@@ -63,6 +81,7 @@ public class Interact : MonoBehaviour
                 fuses[i].gameObject.SetActive(false);
             }
         }
+
 
         //interact
         if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
@@ -106,6 +125,11 @@ public class Interact : MonoBehaviour
 
         else if (currentObject.CompareTag("PinkFuseinBox"))
             PlaceFuse(4);
+
+        else if (currentObject.CompareTag("VentButton"))
+        {
+            ventButtonAnimator.SetBool("Pressed", true);
+        }
     }
 
     private void SelectFuse(int index)
