@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +8,7 @@ public class Interact : MonoBehaviour
     public GameObject[] fuses;
     public Animator fuseBoxAnimator;
     private Collider currentObject;
+    public TextMeshProUGUI E;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -18,6 +20,7 @@ public class Interact : MonoBehaviour
             other.CompareTag("FuseBoxLid"))
         {
             currentObject = other;
+            E.gameObject.SetActive(true);
         }
         else if (other.CompareTag("RedFuseinBox") ||
             other.CompareTag("GreenFuseinBox") ||
@@ -28,6 +31,14 @@ public class Interact : MonoBehaviour
             if (fuseBoxAnimator.GetBool("Open"))
             {
                 currentObject = other;
+                for (int i = 0; i < fuses.Length; i++)
+                {
+                    if (fuses[i].activeSelf && !currentObject.GetComponent<MeshRenderer>().enabled)
+                    {
+                        E.gameObject.SetActive(true);
+                        break;
+                    }
+                }
             }
         }
             
@@ -38,6 +49,7 @@ public class Interact : MonoBehaviour
         if (currentObject == other)
         {
             currentObject = null;
+            E.gameObject.SetActive(false);
         }
     }
 
@@ -116,7 +128,7 @@ public class Interact : MonoBehaviour
     {
         for (int i = 0; i < fuses.Length; i++)
         {
-            if (fuses[i].activeSelf)
+            if (fuses[i].activeSelf && !currentObject.GetComponent<MeshRenderer>().enabled)
             {
                 if (i == Index)
                 {
@@ -127,6 +139,7 @@ public class Interact : MonoBehaviour
                 else
                 {
                     //boom
+                    fuses[i].SetActive(false);
                 }
             }
         }
