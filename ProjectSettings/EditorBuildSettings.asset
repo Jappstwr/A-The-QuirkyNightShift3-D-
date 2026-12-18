@@ -7,10 +7,13 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Gort/Main Menu.unity
-    guid: c4a9ff5ff44344842859403eeb6d9647
+    guid: ba19d3600fffbb340ae71226a29bf18e
   - enabled: 1
     path: Assets/Jonte/GameScene.unity
     guid: eea634052f9812441a0b060df23565be
+  - enabled: 1
+    path: Assets/Gort/Death Menu.unity
+    guid: c4a9ff5ff44344842859403eeb6d9647
   - enabled: 0
     path: Assets/OutdoorsScene.unity
     guid: 8124e5870f4fd4c779e7a5f994e84ad1
