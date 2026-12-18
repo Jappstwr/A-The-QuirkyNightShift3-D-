@@ -15,6 +15,8 @@ public class Interact : MonoBehaviour
     public CameraController cameraController;
 
     public AudioSource fleshlight;
+    public AudioClip placeFuse;
+    public AudioClip missPlaceFuse;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -49,7 +51,6 @@ public class Interact : MonoBehaviour
                 }
             }
         }
-            
     }
 
     private void OnTriggerExit(Collider other)
@@ -179,11 +180,13 @@ public class Interact : MonoBehaviour
                     FuseBoxCanUse(i);
                     cameraController.RepairCameraForFuse(GetFuseColor(i));
                     fuses[i].SetActive(false);
+                    SoundFXScript.Instance.PlaySoundEffect(placeFuse, 1f);
                     return;
                 }
                 else
                 {
                     //boom
+                    SoundFXScript.Instance.PlaySoundEffect(missPlaceFuse, 1f);
                     fuses[i].SetActive(false);
                 }
             }
