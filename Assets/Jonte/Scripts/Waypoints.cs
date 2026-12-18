@@ -19,4 +19,5 @@ public class Waypoints : MonoBehaviour
     public bool isMainHall;
     public bool isOutsideOffice;
     public bool isOffice;
+    public bool isJumpscare; 
 }

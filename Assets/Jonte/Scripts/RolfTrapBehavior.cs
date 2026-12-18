@@ -1,34 +1,37 @@
+using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
 public class RolfTrapBehavior : MonoBehaviour
 {
-    [System.Serializable]
-    public class RolfWaypoint
-    {
-        public Transform waypoint;
-
-        public string roomName;
-
-        public bool isOffice;
-    }
-
-    
     [Header("Waypoints")]
     [SerializeField] private Waypoints startingWaypoint;
+    [SerializeField] private Waypoints jumpscareWaypoint;
 
     [Header("References")]
     [SerializeField] private CameraController cameraController;
+    [SerializeField] private MouseRotation mouseController; 
 
     [Header("AI Settings")]
     [SerializeField] private int aiLevel = 2;
     [SerializeField] private float checkInterval = 5f;
 
+    [Header("Attack Settings")]
+    [SerializeField] private int attackChance = 20;
+    [SerializeField] private float attackCheckInterval = 1f;
+
     private Waypoints currentWaypoint;
     private Waypoints previousWaypoint;
 
     [SerializeField] private float moveTimer;
+    private float attackTimer;
+
+    [SerializeField] private float aiTimer = 0f;
+
+    private bool isAttacking;
+    private bool hasRetreated;
 
     [SerializeField] private int currentHour = 12;
 
@@ -52,22 +55,45 @@ public class RolfTrapBehavior : MonoBehaviour
     void Update()
     {
         if (currentWaypoint == null || cameraController == null)
+            return;
+
+        aiTimer += Time.deltaTime;
+
+        if (aiTimer >= 180f)
         {
+            aiTimer = 0f;
+            UpdateAILevel();
+        }
+
+        if (currentWaypoint.isOffice)
+        {
+            if (!isAttacking)
+            {
+                StartAttackEncounter();
+            }
+
+            AttackEncounter();
             return;
         }
 
         if (cameraController.IsRoomOverloading(currentWaypoint.roomIndex))
         {
-            Retreat();
+            if (!hasRetreated)
+            {
+                Retreat();
+                hasRetreated = true;
+            }
+
             return;
         }
+
+        hasRetreated = false;
 
         moveTimer -= Time.deltaTime;
 
         if (moveTimer <= 0f)
         {
             moveTimer = checkInterval;
-
             OpportunityMovement();
         }
     }
@@ -84,9 +110,9 @@ public class RolfTrapBehavior : MonoBehaviour
         transform.position = waypoint.transform.position;
 
         Debug.Log("Rolf entered: " + waypoint.name);
-        Debug.Log("Waypoint camera index: " + waypoint.roomIndex);
 
-        Transform roomCamera = cameraController.GetRoomCamera(waypoint.roomIndex);
+        Transform roomCamera =
+            cameraController.GetRoomCamera(waypoint.roomIndex);
 
         if (roomCamera == null)
         {
@@ -94,48 +120,15 @@ public class RolfTrapBehavior : MonoBehaviour
             return;
         }
 
-        Debug.Log("Found camera: " + roomCamera.name);
-        Debug.Log("Camera position: " + roomCamera.position);
-
         Vector3 direction = roomCamera.position - transform.position;
         direction.y = 0f;
 
         if (direction.sqrMagnitude > 0.01f)
         {
-            //transform.rotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0f, 180f, 0f);
-
-            Debug.Log("Rolf successfully rotated!");
+            transform.rotation =
+                Quaternion.LookRotation(direction) *
+                Quaternion.Euler(0f, 180f, 0f);
         }
-        else
-        {
-            Debug.LogWarning("Camera and Rolf are at almost the same position!");
-        }
-
-        //if (waypoint == null)
-        //    return;
-
-        //previousWaypoint = currentWaypoint;
-        //currentWaypoint = waypoint;
-
-        //transform.position = waypoint.transform.position;
-
-        //Transform roomCamera = cameraController.GetRoomCamera(waypoint.roomIndex);
-
-
-        //if (roomCamera != null)
-        //{
-        //    Vector3 direction = roomCamera.position - transform.position;
-
-        //    direction.y = 0f;
-
-        //    if (direction.sqrMagnitude > 0.01f)
-        //    {
-        //        transform.rotation = Quaternion.LookRotation(direction);
-        //    }
-        //}
-
-        //Debug.Log("Rolf moved to: " + waypoint.name);
     }
 
 
@@ -159,25 +152,20 @@ public class RolfTrapBehavior : MonoBehaviour
         foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
         {
             if (waypoint == null)
-            {
                 continue;
-            }
-
-            if (waypoint.isOffice)
-            {
-                continue;
-            }
 
             if (waypoint == currentWaypoint)
-            {
                 continue;
-            }
+
+            if (waypoint == previousWaypoint)
+                continue;
 
             available.Add(waypoint);
         }
 
         if (available.Count == 0)
         {
+            Debug.Log("Rolf has nowhere forward to move and waits in: " + currentWaypoint.name);
             return;
         }
 
@@ -191,43 +179,48 @@ public class RolfTrapBehavior : MonoBehaviour
     {
         Debug.Log("Rolf is retreating! Room overloaded!");
 
+        isAttacking = false;
+
         List<Waypoints> available = new List<Waypoints>();
 
         foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
         {
             if (waypoint == null)
-            {
                 continue;
-            }
 
             if (waypoint.isOffice)
-            {
                 continue;
-            }
 
             if (waypoint == currentWaypoint)
-            {
                 continue;
-            }
+
+            if (waypoint == previousWaypoint)
+                continue;
 
             available.Add(waypoint);
         }
 
         if (available.Count == 0)
         {
-            Debug.LogWarning("Rolf has nowhere to retreat!");
+            foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
             {
-                return;
+                if (waypoint == null)
+                    continue;
+
+                if (waypoint.isOffice)
+                    continue;
+
+                if (waypoint == currentWaypoint)
+                    continue;
+
+                available.Add(waypoint);
             }
         }
 
-        if (previousWaypoint != null &&
-            available.Contains(previousWaypoint))
+        if (available.Count == 0)
         {
-            MoveToWaypoint(previousWaypoint);
-            {
-                return;
-            }
+            Debug.LogWarning("Rolf has nowhere to retreat!");
+            return;
         }
 
         int choice = Random.Range(0, available.Count);
@@ -236,17 +229,117 @@ public class RolfTrapBehavior : MonoBehaviour
     }
 
 
+    void StartAttackEncounter()
+    {
+        if (isAttacking)
+        {
+            return;
+        }
+
+        isAttacking = true;
+
+        attackTimer = attackCheckInterval;
+
+        Debug.Log("Rolf has started an Attack Encounter in the Office!");
+    }
+
+
+    void AttackEncounter()
+    {
+        attackTimer -= Time.deltaTime;
+
+        if (attackTimer > 0f)
+            return;
+
+        attackTimer = attackCheckInterval;
+
+        int roll = Random.Range(1, 101);
+
+        Debug.Log("Rolf Attack Roll: " +
+                  roll + " / " + attackChance);
+
+        if (roll <= attackChance)
+        {
+            AttackSucceeded();
+        }
+        else
+        {
+            Debug.Log("Rolf failed his attack attempt!");
+        }
+    }
+
+
+    void AttackSucceeded()
+    {
+        isAttacking = false;
+
+        cameraController.CloseCameras();
+
+        Debug.Log("ROLF ATTACK SUCCEEDED!");
+
+        if (jumpscareWaypoint == null)
+        {
+            Debug.LogError("Rolf has no jumpscare waypoint!");
+            return;
+        }
+
+        transform.SetPositionAndRotation(
+            jumpscareWaypoint.transform.position,
+            jumpscareWaypoint.transform.rotation
+        );
+
+        currentWaypoint = jumpscareWaypoint;
+
+        if (mouseController != null)
+        {
+            mouseController.enabled = false;
+        }
+
+        StartCoroutine(JumpscareLookRoutine());
+
+        Debug.Log("Rolf teleported to the jumpscare waypoint!");
+    }
+    IEnumerator JumpscareLookRoutine()
+    {
+        if (mouseController == null || mouseController.cameraTransform == null)
+            yield break;
+
+        Transform camTransform = mouseController.cameraTransform;
+
+        Vector3 targetDirection = (transform.position - camTransform.position);
+        targetDirection.y = 0f; 
+
+        Quaternion startRotation = camTransform.rotation;
+        Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
+
+        float duration = 0.2f; 
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+
+            camTransform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+            yield return null;
+        }
+
+        camTransform.rotation = targetRotation;
+
+        // TODO: Trigger your jumpscare animation / audio / Load Game Over scene here
+        // Invoke("LoadGameOver", 2f); 
+    }
+
     public void SetHour(int hour)
     {
         currentHour = hour;
-
         UpdateAILevel();
     }
 
 
     void UpdateAILevel()
     {
-        if (currentHour >= 3 && currentHour < 6)
+        if (aiTimer >= 180f)
         {
             aiLevel = 5;
         }
