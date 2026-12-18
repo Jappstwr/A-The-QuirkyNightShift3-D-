@@ -2727,6 +2727,8 @@ MonoBehaviour:
   ventLight: {fileID: 203787550}
   cameraController: {fileID: 1819847541}
   fleshlight: {fileID: 2011872029}
+  placeFuse: {fileID: 8300000, guid: b4ec43edd479fd845b2aa94274b34100, type: 3}
+  missPlaceFuse: {fileID: 8300000, guid: 3ca028b480ce0274aa733e10ac2af3e9, type: 3}
 --- !u!65 &440393284
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13199,12 +13201,13 @@ MonoBehaviour:
   isCameraOpen: 0
   overloadIntensity: 100000
   overloadDuration: 1.5
-  fusebox: {fileID: 0}
+  fusebox: {fileID: 381794206}
   overloadButton: {fileID: 0}
   CamerassssHolder: {fileID: 0}
   Interact: {fileID: 0}
   E: {fileID: 0}
   CrossHair: {fileID: 0}
+  MainCamera: {fileID: 0}
 --- !u!4 &1819847542
 Transform:
   m_ObjectHideFlags: 0

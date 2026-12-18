@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class MainMenuTextScript : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -58,7 +59,7 @@ public class MainMenuTextScript : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         if (isNewGame)
         {
-
+            SceneManager.LoadScene(1);
         }
         else if (isContinue)
         {
