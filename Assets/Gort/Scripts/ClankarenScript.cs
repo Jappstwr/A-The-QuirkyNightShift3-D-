@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class ClankarenScript : MonoBehaviour
 {
+    public GameObject VentLight;
+
     public AudioClip VentSound;
     public AudioClip DisengageSound;
     public AudioClip JumpscareSound;
@@ -27,11 +29,14 @@ public class ClankarenScript : MonoBehaviour
     public float CooldownTimer;
     public float JumpscareValue;
     public float JumpscareTimer;
+
+    public float ScareValue;
+    public float ScareTimer;
     void Start()
     {
         currentState = ClankarenState.HiddenState;
         OpportunityTimer = OpportunityValue;
-        AILevel = 5;
+        AILevel = 7;
         CooldownTimer = 0;
     }
 
@@ -47,6 +52,16 @@ public class ClankarenScript : MonoBehaviour
             JumpscareTimer -= Time.deltaTime;
             if (JumpscareTimer <= 0)
             {
+                Respawn();
+            }
+        }
+        else if (currentState == ClankarenState.ActiveState)
+        {
+            CheckFlash();
+
+            if (ScareTimer <= 0)
+            {
+                SoundFXScript.Instance.PlaySoundEffect(DisengageSound, 1f);
                 Respawn();
             }
         }
@@ -79,6 +94,7 @@ public class ClankarenScript : MonoBehaviour
             currentState = ClankarenState.ActiveState;
             Clankaren.transform.position = ActivePosition.position;
             SoundFXScript.Instance.PlaySoundEffect(VentSound, 0.1f);
+            ScareTimer = ScareValue;
         }
         else if (currentState == ClankarenState.ActiveState)
         {
@@ -92,6 +108,28 @@ public class ClankarenScript : MonoBehaviour
 
         SoundFXScript.Instance.PlaySoundEffect(JumpscareSound, 0.2f);
         AddEffect();
+    }
+
+    public void CheckFlash()
+    {
+        if (VentLight.activeSelf)
+        {
+            ScareTimer -= Time.deltaTime;
+        }
+        else
+        {
+            OpportunityTimer -= Time.deltaTime;
+            if (OpportunityTimer <= 0)
+            {
+                OpportunityTimer = OpportunityValue;
+
+                int decider = Random.Range(0, 20);
+                if (AILevel > decider)
+                {
+                    Advance();
+                }
+            }
+        }
     }
 
     public void AddEffect()
