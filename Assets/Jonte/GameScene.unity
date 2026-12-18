@@ -630,6 +630,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 108035001}
+  - component: {fileID: 108035002}
   m_Layer: 0
   m_Name: OutsideOffice
   m_TagString: Untagged
@@ -646,12 +647,34 @@ Transform:
   m_GameObject: {fileID: 108035000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.42, y: -2.143, z: -31.14}
+  m_LocalPosition: {x: -11.42, y: -0.2, z: -31.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &108035002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 108035000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 0
+  roomLayer: CAM 01
+  connectedWaypoints:
+  - {fileID: 1797081979}
+  - {fileID: 845983238}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isMainHall: 0
+  isOutsideOffice: 1
+  isOffice: 0
 --- !u!1 &108418246 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1558709471088140896, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -2989,7 +3012,7 @@ Transform:
   m_GameObject: {fileID: 358720708}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.51343, y: 7.25695, z: 24.61509}
+  m_LocalPosition: {x: 15.51343, y: 6.734, z: 24.61509}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5080,6 +5103,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 604448119}
+  - component: {fileID: 604448120}
   m_Layer: 0
   m_Name: startPoint
   m_TagString: Untagged
@@ -5096,12 +5120,35 @@ Transform:
   m_GameObject: {fileID: 604448118}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.046, y: -1.96, z: -1.192}
+  m_LocalPosition: {x: -1.3640003, y: -0.2, z: -1.1919994}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &604448120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604448118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  roomIndex: 4
+  roomLayer: CAM 05
+  connectedWaypoints:
+  - {fileID: 1277809249}
+  - {fileID: 775253844}
+  - {fileID: 1797081979}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 1
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
 --- !u!1001 &605546529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5240,6 +5287,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 637219304}
+  - component: {fileID: 637219305}
   m_Layer: 0
   m_Name: RolfTrap
   m_TagString: Untagged
@@ -5256,13 +5304,31 @@ Transform:
   m_GameObject: {fileID: 637219303}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.51343, y: 7.67098, z: 23.06091}
+  m_LocalPosition: {x: 14.142, y: 6.5, z: 23.06091}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1977306991}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &637219305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637219303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a505bdd40dca71540a209141ed644836, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RolfTrapBehavior
+  startingWaypoint: {fileID: 604448120}
+  cameraController: {fileID: 2122591981}
+  aiLevel: 2
+  checkInterval: 5
+  moveTimer: 0
+  currentHour: 12
 --- !u!1 &637483997
 GameObject:
   m_ObjectHideFlags: 0
@@ -6256,6 +6322,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 775253843}
+  - component: {fileID: 775253844}
   m_Layer: 0
   m_Name: LongHallway
   m_TagString: Untagged
@@ -6272,12 +6339,35 @@ Transform:
   m_GameObject: {fileID: 775253842}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -31.15, y: -2.143, z: 2.19}
+  m_LocalPosition: {x: -31.15, y: -0.2, z: 2.1900005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &775253844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775253842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 2
+  roomLayer: CAM 03
+  connectedWaypoints:
+  - {fileID: 604448120}
+  - {fileID: 1277809249}
+  - {fileID: 1797081979}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
 --- !u!1001 &797243326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8477,6 +8567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 845983237}
+  - component: {fileID: 845983238}
   m_Layer: 0
   m_Name: MainHall
   m_TagString: Untagged
@@ -8493,12 +8584,33 @@ Transform:
   m_GameObject: {fileID: 845983236}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.1, y: -2.143, z: -21.94}
+  m_LocalPosition: {x: -22.1, y: -0.2, z: -21.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &845983238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845983236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 5
+  roomLayer: CAM 06
+  connectedWaypoints:
+  - {fileID: 1277809249}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isMainHall: 1
+  isOutsideOffice: 0
+  isOffice: 0
 --- !u!1 &858981004
 GameObject:
   m_ObjectHideFlags: 0
@@ -12495,6 +12607,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1277809248}
+  - component: {fileID: 1277809249}
   m_Layer: 0
   m_Name: OuterArcade
   m_TagString: Untagged
@@ -12511,12 +12624,35 @@ Transform:
   m_GameObject: {fileID: 1277809247}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -24.26, y: -2.143, z: -3.734}
+  m_LocalPosition: {x: -24.26, y: -0.2, z: -3.7339993}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1277809249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277809247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 3
+  roomLayer: CAM 04
+  connectedWaypoints:
+  - {fileID: 845983238}
+  - {fileID: 775253844}
+  - {fileID: 1797081979}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 1
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
 --- !u!1 &1278829859 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6073258472459193684, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -17543,6 +17679,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1797081978}
+  - component: {fileID: 1797081979}
   m_Layer: 0
   m_Name: CornerHallway
   m_TagString: Untagged
@@ -17559,12 +17696,34 @@ Transform:
   m_GameObject: {fileID: 1797081977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.07, y: -2.143, z: -25.15}
+  m_LocalPosition: {x: -30.07, y: -0.19999981, z: -25.89}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 358720709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1797081979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797081977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 1
+  roomLayer: CAM 02
+  connectedWaypoints:
+  - {fileID: 1277809249}
+  - {fileID: 775253844}
+  isDoorWaypoint: 0
+  isNormalWaypoint: 1
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
 --- !u!1 &1807853656 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7526235380288073990, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -20167,15 +20326,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.4634295
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1316123
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.19909096
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20183,15 +20342,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0eb340211bdf5104e85aa01a188614c1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

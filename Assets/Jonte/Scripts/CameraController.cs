@@ -228,6 +228,30 @@ public class CameraController : MonoBehaviour
 
         Debug.LogWarning("No broken camera uses the " + fuseColor + " fuse.");
     }
+    public bool IsRoomOverloading(int roomIndex)
+    {
+        if (roomIndex < 0 || roomIndex >= Cameras.Length)
+            return false;
+
+        return Cameras[roomIndex].isOverloading;
+    }
+
+    public Transform GetRoomCamera(int roomIndex)
+    {
+        if (roomIndex < 0 || roomIndex >= Cameras.Length)
+        {
+            Debug.LogWarning("Invalid camera index: " + roomIndex);
+            return null;
+        }
+
+        if (Cameras[roomIndex].camera == null)
+        {
+            Debug.LogWarning("No camera assigned at index: " + roomIndex);
+            return null;
+        }
+
+        return Cameras[roomIndex].camera.transform;
+    }
     public void OpenCameras()
     {
         MainCamera.SetActive(false);
@@ -239,7 +263,34 @@ public class CameraController : MonoBehaviour
         E.SetActive(false);
         CrossHair.SetActive(false);
     }
+    public bool IsRoomOverloading(string roomName)
+    {
+        foreach (CameraRoom cam in Cameras)
+        {
+            if (cam.cameraRoom == roomName)
+            {
+                return cam.isOverloading;
+            }
+        }
 
+        return false;
+    }
+
+    public Transform GetRoomCamera(string roomName)
+    {
+        foreach (CameraRoom cam in Cameras)
+        {
+            if (cam.cameraRoom == roomName)
+            {
+                if (cam.camera != null)
+                {
+                    return cam.camera.transform;
+                }
+            }
+        }
+
+        return null;
+    }
     public void CloseCameras()
     {
         foreach (CameraRoom cam in Cameras)
