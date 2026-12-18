@@ -64,7 +64,7 @@ public class FuseBox : MonoBehaviour
         else if (color == "pink")
         {
             fuses[4].GetComponent<MeshRenderer>().enabled = false;
-            canUseBlue = false;
+            canUsePink = false;
         }
     }
 

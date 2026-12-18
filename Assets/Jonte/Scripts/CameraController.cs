@@ -40,6 +40,8 @@ public class CameraController : MonoBehaviour
     public GameObject Interact;
     public GameObject E;
     public GameObject CrossHair;
+    [SerializeField] GameObject MainCamera; 
+
 
     void Start()
     {
@@ -74,11 +76,10 @@ public class CameraController : MonoBehaviour
 
         CameraRoom newCamera = Cameras[cameraIndex];
 
-        if (newCamera.isBroken || newCamera.camera == null)
+        if (newCamera.camera == null)
         {
             return;
         }
-           
 
         if (activeCamera >= 0)
         {
@@ -143,19 +144,16 @@ public class CameraController : MonoBehaviour
             }
         }
 
-        cam.camera.enabled = false;
-        cam.camera.gameObject.SetActive(false);
-
         cam.isBroken = true;
         cam.isOverloading = false;
 
-        fusebox.DisableFuse(cam.fuseColor);
+        Debug.Log(cam.fuseColor);
 
-        activeCamera = -1;
+        fusebox.DisableFuse(cam.fuseColor);
 
         UpdateOverloadButton();
 
-        Debug.Log("Camera destroyed. Fuse used: " + cam.fuseColor);
+        Debug.Log("Room lights disabled. Fuse used: " + cam.fuseColor);
     }
 
     public void RepairCamera(int cameraIndex)
@@ -179,6 +177,7 @@ public class CameraController : MonoBehaviour
 
 
         cam.isBroken = false;
+
 
         UpdateOverloadButton();
 
@@ -207,6 +206,16 @@ public class CameraController : MonoBehaviour
     }
     public void RepairCameraForFuse(string fuseColor)
     {
+        if (fusebox == null)
+        {
+            Debug.LogError("CameraController has no FuseBox assigned!");
+            return;
+        }
+
+        fusebox.EnableFuse(fuseColor);
+
+        Debug.Log("Restoring fuse: " + fuseColor);
+
         for (int i = 0; i < Cameras.Length; i++)
         {
             if (Cameras[i].fuseColor == fuseColor &&
@@ -217,10 +226,11 @@ public class CameraController : MonoBehaviour
             }
         }
 
-        Debug.Log("No broken camera uses the " + fuseColor + " fuse.");
+        Debug.LogWarning("No broken camera uses the " + fuseColor + " fuse.");
     }
     public void OpenCameras()
     {
+        MainCamera.SetActive(false);
         CamerassssHolder.SetActive(true);
 
         SwitchCameras(startingCameraIndex);
@@ -244,12 +254,17 @@ public class CameraController : MonoBehaviour
         activeCamera = -1;
         isCameraOpen = false;
 
+
         if (overloadButton != null)
+        {
             overloadButton.SetActive(false);
+        }
+           
 
         CamerassssHolder.SetActive(false);
         Interact.SetActive(true);
         CrossHair.SetActive(true);
+        MainCamera.SetActive(true); 
     }
 
     //fusebox.DisableFuse("green");
