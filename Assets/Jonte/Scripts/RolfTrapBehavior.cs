@@ -55,7 +55,9 @@ public class RolfTrapBehavior : MonoBehaviour
     void Update()
     {
         if (currentWaypoint == null || cameraController == null)
+        {
             return;
+        }
 
         aiTimer += Time.deltaTime;
 

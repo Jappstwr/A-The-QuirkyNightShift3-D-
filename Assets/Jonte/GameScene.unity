@@ -10151,6 +10151,8 @@ MonoBehaviour:
   ventLight: {fileID: 1796704509}
   cameraController: {fileID: 2122591981}
   fleshlight: {fileID: 1952563167}
+  placeFuse: {fileID: 0}
+  missPlaceFuse: {fileID: 0}
 --- !u!65 &964488255
 BoxCollider:
   m_ObjectHideFlags: 0
