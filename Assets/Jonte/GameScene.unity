@@ -428,7 +428,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5401807239365004971, guid: 4537170af4f4c134faed616f880b2e27, type: 3}
       propertyPath: m_LocalScale.x
-      value: 101.34612
+      value: 119.64924
       objectReference: {fileID: 0}
     - target: {fileID: -5401807239365004971, guid: 4537170af4f4c134faed616f880b2e27, type: 3}
       propertyPath: m_LocalScale.y
@@ -436,7 +436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -5401807239365004971, guid: 4537170af4f4c134faed616f880b2e27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 32.4862
+      value: 32.4581
       objectReference: {fileID: 0}
     - target: {fileID: -5401807239365004971, guid: 4537170af4f4c134faed616f880b2e27, type: 3}
       propertyPath: m_LocalPosition.z
@@ -753,12 +753,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 0
   roomLayer: CAM 01
-  connectedWaypoints:
-  - {fileID: 1662542421}
-  - {fileID: 845983238}
-  - {fileID: 1797081979}
   isDoorWaypoint: 0
   isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 1
   isOffice: 0
@@ -3078,9 +3076,13 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 604448119}
+  - {fileID: 2076910101}
   - {fileID: 1277809248}
   - {fileID: 845983237}
   - {fileID: 775253843}
+  - {fileID: 1503603327}
+  - {fileID: 553726832}
+  - {fileID: 1002598799}
   - {fileID: 1797081978}
   - {fileID: 108035001}
   - {fileID: 1662542420}
@@ -5049,6 +5051,60 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1262213860343051979, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &553726831
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 553726832}
+  - component: {fileID: 553726833}
+  m_Layer: 0
+  m_Name: InVentalations
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &553726832
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553726831}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -38.8, y: -0.2, z: -35.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 358720709}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &553726833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553726831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 6
+  roomLayer: 
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
+  isJumpscare: 0
 --- !u!1 &572548605 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8380157826906577798, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -5183,7 +5239,7 @@ Transform:
   m_GameObject: {fileID: 604448118}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.3640003, y: -0.2, z: -1.1919994}
+  m_LocalPosition: {x: 4.366, y: -0.2, z: -1.1919994}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5203,10 +5259,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   roomIndex: 4
   roomLayer: CAM 05
-  connectedWaypoints:
-  - {fileID: 1277809249}
   isDoorWaypoint: 0
   isNormalWaypoint: 1
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 0
@@ -5386,15 +5442,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RolfTrapBehavior
   startingWaypoint: {fileID: 604448120}
+  startingRoute:
+  - {fileID: 604448120}
+  - {fileID: 2076910102}
+  - {fileID: 1277809249}
+  mainHallRoute:
+  - {fileID: 845983238}
+  - {fileID: 108035002}
+  longHallwayWaypoint: {fileID: 775253844}
+  ventRoute:
+  - {fileID: 1503603328}
+  - {fileID: 553726833}
+  - {fileID: 1002598800}
+  cornerRoute:
+  - {fileID: 1797081979}
+  - {fileID: 108035002}
+  officeWaypoint: {fileID: 1662542421}
   jumpscareWaypoint: {fileID: 799662399}
+  officeEntryChance: 20
   cameraController: {fileID: 2122591981}
   mouseController: {fileID: 675084220}
   aiLevel: 2
   checkInterval: 5
   attackChance: 20
   attackCheckInterval: 1
-  moveTimer: 0
-  aiTimer: 0
+  retreatCooldown: 3
   currentHour: 12
 --- !u!1 &637483997
 GameObject:
@@ -6399,11 +6471,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 2
   roomLayer: CAM 03
-  connectedWaypoints:
-  - {fileID: 1277809249}
-  - {fileID: 1797081979}
   isDoorWaypoint: 0
   isNormalWaypoint: 0
+  isLongHallway: 1
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 0
@@ -8179,9 +8250,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 6
   roomLayer: 
-  connectedWaypoints: []
   isDoorWaypoint: 0
   isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 0
@@ -8671,7 +8743,7 @@ Transform:
   m_GameObject: {fileID: 845983236}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.1, y: -0.2, z: -21.94}
+  m_LocalPosition: {x: -22.865, y: -0.39, z: -21.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8691,11 +8763,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 5
   roomLayer: CAM 06
-  connectedWaypoints:
-  - {fileID: 1277809249}
-  - {fileID: 108035002}
   isDoorWaypoint: 0
   isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 1
   isOutsideOffice: 0
   isOffice: 0
@@ -10397,6 +10468,60 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1232245076072103022, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &1002598798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1002598799}
+  - component: {fileID: 1002598800}
+  m_Layer: 0
+  m_Name: OutsideVentilation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1002598799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002598798}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.13, y: -0.2, z: -31.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 358720709}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1002598800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002598798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 0
+  roomLayer: CAM 01
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
+  isMainHall: 0
+  isOutsideOffice: 1
+  isOffice: 0
+  isJumpscare: 0
 --- !u!1 &1004524113 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4906838889796845047, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -12735,11 +12860,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 3
   roomLayer: CAM 04
-  connectedWaypoints:
-  - {fileID: 845983238}
-  - {fileID: 775253844}
   isDoorWaypoint: 0
   isNormalWaypoint: 1
+  isLongHallway: 0
+  isOuterArcade: 1
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 0
@@ -14835,6 +14959,60 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1435932122267468169, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &1503603326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1503603327}
+  - component: {fileID: 1503603328}
+  m_Layer: 0
+  m_Name: LongVent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1503603327
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503603326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -34.752, y: -0.2, z: -1.78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 358720709}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1503603328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1503603326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Waypoints
+  roomIndex: 2
+  roomLayer: CAM 03
+  isDoorWaypoint: 0
+  isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
+  isJumpscare: 0
 --- !u!1 &1505228878 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5749183576951152534, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -16393,9 +16571,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 6
   roomLayer: CAM 01
-  connectedWaypoints: []
   isDoorWaypoint: 0
   isNormalWaypoint: 0
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 1
@@ -17860,11 +18039,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Waypoints
   roomIndex: 1
   roomLayer: CAM 02
-  connectedWaypoints:
-  - {fileID: 108035002}
-  - {fileID: 775253844}
   isDoorWaypoint: 0
   isNormalWaypoint: 1
+  isLongHallway: 0
+  isOuterArcade: 0
   isMainHall: 0
   isOutsideOffice: 0
   isOffice: 0
@@ -19376,6 +19554,60 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 349431238783432944, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &2076910100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2076910101}
+  - component: {fileID: 2076910102}
+  m_Layer: 0
+  m_Name: ArcadeHallway
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2076910101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076910100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.076, y: -0.2, z: -1.1919994}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 358720709}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2076910102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076910100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  roomIndex: 4
+  roomLayer: CAM 05
+  isDoorWaypoint: 0
+  isNormalWaypoint: 1
+  isLongHallway: 0
+  isOuterArcade: 0
+  isMainHall: 0
+  isOutsideOffice: 0
+  isOffice: 0
+  isJumpscare: 0
 --- !u!1 &2079322445
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,14 +8,16 @@ public class Waypoints : MonoBehaviour
 
     public string roomLayer;
 
-    [Header("Connections")]
-    public Waypoints[] connectedWaypoints;
+    //[Header("Connections")]
+    //public Waypoints[] connectedWaypoints;
 
     [Header("Waypoint Type")]
     public bool isDoorWaypoint;
     public bool isNormalWaypoint;
 
     [Header("Special Locations")]
+    public bool isLongHallway;
+    public bool isOuterArcade;
     public bool isMainHall;
     public bool isOutsideOffice;
     public bool isOffice;

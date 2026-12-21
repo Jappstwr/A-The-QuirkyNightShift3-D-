@@ -6,13 +6,26 @@ using UnityEngine;
 
 public class RolfTrapBehavior : MonoBehaviour
 {
-    [Header("Waypoints")]
+    [Header("Starting Route")]
     [SerializeField] private Waypoints startingWaypoint;
+    [SerializeField] private Waypoints[] startingRoute;
+
+    [Header("Main Hall Route")]
+    [SerializeField] private Waypoints[] mainHallRoute;
+
+    [Header("Long Hallway Routes")]
+    [SerializeField] private Waypoints longHallwayWaypoint;
+    [SerializeField] private Waypoints[] ventRoute;
+    [SerializeField] private Waypoints[] cornerRoute;
+
+    [Header("Office")]
+    [SerializeField] private Waypoints officeWaypoint;
     [SerializeField] private Waypoints jumpscareWaypoint;
+    [SerializeField] private int officeEntryChance = 20;
 
     [Header("References")]
     [SerializeField] private CameraController cameraController;
-    [SerializeField] private MouseRotation mouseController; 
+    [SerializeField] private MouseRotation mouseController;
 
     [Header("AI Settings")]
     [SerializeField] private int aiLevel = 2;
@@ -22,13 +35,19 @@ public class RolfTrapBehavior : MonoBehaviour
     [SerializeField] private int attackChance = 20;
     [SerializeField] private float attackCheckInterval = 1f;
 
+    [Header("Retreat Settings")]
+    [SerializeField] private float retreatCooldown = 3f;
+
     private Waypoints currentWaypoint;
-    private Waypoints previousWaypoint;
 
-    [SerializeField] private float moveTimer;
+    private List<Waypoints> activeRoute = new List<Waypoints>();
+
+    private int routeIndex;
+
+    private float moveTimer;
     private float attackTimer;
-
-    [SerializeField] private float aiTimer = 0f;
+    private float aiTimer;
+    private float retreatTimer;
 
     private bool isAttacking;
     private bool hasRetreated;
@@ -43,6 +62,23 @@ public class RolfTrapBehavior : MonoBehaviour
             Debug.LogError("Rolf has no starting waypoint!");
             return;
         }
+
+        activeRoute.Clear();
+
+        activeRoute.Add(startingWaypoint);
+
+        if (startingRoute != null)
+        {
+            foreach (Waypoints waypoint in startingRoute)
+            {
+                if (waypoint != null)
+                {
+                    activeRoute.Add(waypoint);
+                }
+            }
+        }
+
+        routeIndex = 0;
 
         MoveToWaypoint(startingWaypoint);
 
@@ -63,8 +99,8 @@ public class RolfTrapBehavior : MonoBehaviour
 
         if (aiTimer >= 180f)
         {
-            aiTimer = 0f;
             UpdateAILevel();
+            aiTimer = 0f;
         }
 
         if (currentWaypoint.isOffice)
@@ -82,7 +118,7 @@ public class RolfTrapBehavior : MonoBehaviour
         {
             if (!hasRetreated)
             {
-                Retreat();
+                Retreat(true);
                 hasRetreated = true;
             }
 
@@ -91,22 +127,28 @@ public class RolfTrapBehavior : MonoBehaviour
 
         hasRetreated = false;
 
+        if (retreatTimer > 0f)
+        {
+            retreatTimer -= Time.deltaTime;
+            return;
+        }
+
         moveTimer -= Time.deltaTime;
 
         if (moveTimer <= 0f)
         {
             moveTimer = checkInterval;
+
             OpportunityMovement();
         }
     }
-
-
     void MoveToWaypoint(Waypoints waypoint)
     {
         if (waypoint == null)
+        {
             return;
+        }
 
-        previousWaypoint = currentWaypoint;
         currentWaypoint = waypoint;
 
         transform.position = waypoint.transform.position;
@@ -138,7 +180,7 @@ public class RolfTrapBehavior : MonoBehaviour
     {
         int roll = Random.Range(1, 21);
 
-        Debug.Log("Rolf Roll: " + roll + " / " + aiLevel);
+        Debug.Log("Rolf Movement Roll: " + roll + " / " + aiLevel);
 
         if (roll <= aiLevel)
         {
@@ -149,88 +191,202 @@ public class RolfTrapBehavior : MonoBehaviour
 
     void MoveForward()
     {
-        List<Waypoints> available = new List<Waypoints>();
-
-        foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
+        if (currentWaypoint.isOuterArcade)
         {
-            if (waypoint == null)
-                continue;
-
-            if (waypoint == currentWaypoint)
-                continue;
-
-            if (waypoint == previousWaypoint)
-                continue;
-
-            available.Add(waypoint);
-        }
-
-        if (available.Count == 0)
-        {
-            Debug.Log("Rolf has nowhere forward to move and waits in: " + currentWaypoint.name);
+            ChooseOuterArcadeRoute();
             return;
         }
 
-        int choice = Random.Range(0, available.Count);
+        if (currentWaypoint.isLongHallway)
+        {
+            ChooseLongHallwayRoute();
+            return;
+        }
 
-        MoveToWaypoint(available[choice]);
+        if (currentWaypoint.isOutsideOffice)
+        {
+            AttemptOfficeEntry();
+            return;
+        }
+        AdvanceAlongRoute();
+    }
+
+    void ChooseOuterArcadeRoute()
+    {
+        Debug.Log("Rolf is choosing a route at Outer Arcade.");
+
+        activeRoute.Clear();
+
+        activeRoute.Add(currentWaypoint);
+
+        routeIndex = 0;
+
+        int choice = Random.Range(0, 2);
+
+        if (choice == 0)
+        {
+            Debug.Log("Rolf chose the MAIN HALL route.");
+
+            AddRoute(mainHallRoute);
+        }
+        else
+        {
+            Debug.Log("Rolf chose the LONG HALLWAY route.");
+
+            if (longHallwayWaypoint == null)
+            {
+                Debug.LogError("Long Hallway waypoint is missing!");
+                return;
+            }
+
+            activeRoute.Add(longHallwayWaypoint);
+        }
+
+        AdvanceAlongRoute();
     }
 
 
-    void Retreat()
+    void ChooseLongHallwayRoute()
     {
-        Debug.Log("Rolf is retreating! Room overloaded!");
+        while (activeRoute.Count > routeIndex + 1)
+        {
+            activeRoute.RemoveAt(activeRoute.Count - 1);
+        }
+
+        Debug.Log("Rolf is choosing a route through the Long Hallway.");
+
+        int choice = Random.Range(0, 2);
+
+        if (choice == 0)
+        {
+            Debug.Log("Rolf chose the VENT route.");
+
+            AddRoute(ventRoute);
+        }
+        else
+        {
+            Debug.Log("Rolf chose the HALLWAY CORNER route.");
+
+            AddRoute(cornerRoute);
+        }
+
+        AdvanceAlongRoute();
+    }
+
+
+    void AddRoute(Waypoints[] route)
+    {
+        if (route == null || route.Length == 0)
+        {
+            Debug.LogWarning("Rolf's selected route is empty!");
+            return;
+        }
+
+        foreach (Waypoints waypoint in route)
+        {
+            if (waypoint != null)
+            {
+                activeRoute.Add(waypoint);
+            }
+        }
+    }
+    void AdvanceAlongRoute()
+    {
+        if (routeIndex + 1 >= activeRoute.Count)
+        {
+            Debug.Log("Rolf has reached the end of his current route.");
+            return;
+        }
+
+        routeIndex++;
+
+        MoveToWaypoint(activeRoute[routeIndex]);
+    }
+    void AttemptOfficeEntry()
+    {
+        int roll = Random.Range(1, 101);
+
+        Debug.Log(
+            "Rolf Office Roll: " + roll +
+            " / " + officeEntryChance
+        );
+
+        if (roll <= officeEntryChance)
+        {
+            if (officeWaypoint == null)
+            {
+                Debug.LogError("Office waypoint is missing!");
+                return;
+            }
+
+            Debug.Log("Rolf successfully entered the office!");
+
+            MoveToWaypoint(officeWaypoint);
+        }
+        else
+        {
+            Debug.Log("Rolf failed to enter the office!");
+
+            ReturnToOuterArcade();
+        }
+    }
+    void ReturnToOuterArcade()
+    {
+        // Reset his route.
+        activeRoute.Clear();
+
+        activeRoute.Add(startingRoute[startingRoute.Length - 1]);
+
+        routeIndex = 0;
+
+        // Return to Outer Arcade.
+        MoveToWaypoint(activeRoute[0]);
 
         isAttacking = false;
 
-        List<Waypoints> available = new List<Waypoints>();
+        Debug.Log("Rolf returned to Outer Arcade!");
+    }
+    void Retreat(bool causedByFlash)
+    {
+        Debug.Log("Rolf is retreating!");
 
-        foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
+        isAttacking = false;
+
+        if (routeIndex <= 0)
         {
-            if (waypoint == null)
-                continue;
-
-            if (waypoint.isOffice)
-                continue;
-
-            if (waypoint == currentWaypoint)
-                continue;
-
-            if (waypoint == previousWaypoint)
-                continue;
-
-            available.Add(waypoint);
-        }
-
-        if (available.Count == 0)
-        {
-            foreach (Waypoints waypoint in currentWaypoint.connectedWaypoints)
-            {
-                if (waypoint == null)
-                    continue;
-
-                if (waypoint.isOffice)
-                    continue;
-
-                if (waypoint == currentWaypoint)
-                    continue;
-
-                available.Add(waypoint);
-            }
-        }
-
-        if (available.Count == 0)
-        {
-            Debug.LogWarning("Rolf has nowhere to retreat!");
+            Debug.Log("Rolf is already at the beginning of his route.");
             return;
         }
 
-        int choice = Random.Range(0, available.Count);
+        routeIndex--;
 
-        MoveToWaypoint(available[choice]);
+        Waypoints retreatWaypoint = activeRoute[routeIndex];
+
+        if (retreatWaypoint == null || retreatWaypoint.isOffice)
+        {
+            Debug.LogWarning("Invalid retreat waypoint!");
+            return;
+        }
+
+        MoveToWaypoint(retreatWaypoint);
+
+        if (retreatWaypoint.isOuterArcade)
+        {
+            Debug.Log("Rolf reached Outer Arcade after being flashed!");
+
+            activeRoute.Clear();
+            activeRoute.Add(retreatWaypoint);
+
+            routeIndex = 0;
+        }
+
+        if (causedByFlash)
+        {
+            retreatTimer = retreatCooldown;
+
+            Debug.Log("Rolf was flashed and must wait before advancing.");
+        }
     }
-
-
     void StartAttackEncounter()
     {
         if (isAttacking)
@@ -242,7 +398,7 @@ public class RolfTrapBehavior : MonoBehaviour
 
         attackTimer = attackCheckInterval;
 
-        Debug.Log("Rolf has started an Attack Encounter in the Office!");
+        Debug.Log("Rolf has started an Attack Encounter!");
     }
 
 
@@ -251,14 +407,18 @@ public class RolfTrapBehavior : MonoBehaviour
         attackTimer -= Time.deltaTime;
 
         if (attackTimer > 0f)
+        {
             return;
+        }
 
         attackTimer = attackCheckInterval;
 
         int roll = Random.Range(1, 101);
 
-        Debug.Log("Rolf Attack Roll: " +
-                  roll + " / " + attackChance);
+        Debug.Log(
+            "Rolf Attack Roll: " + roll +
+            " / " + attackChance
+        );
 
         if (roll <= attackChance)
         {
@@ -301,40 +461,52 @@ public class RolfTrapBehavior : MonoBehaviour
 
         Debug.Log("Rolf teleported to the jumpscare waypoint!");
     }
+
+
     IEnumerator JumpscareLookRoutine()
     {
-        if (mouseController == null || mouseController.cameraTransform == null)
+        if (mouseController == null ||
+            mouseController.cameraTransform == null)
+        {
             yield break;
+        }
 
         Transform camTransform = mouseController.cameraTransform;
 
-        Vector3 targetDirection = (transform.position - camTransform.position);
-        targetDirection.y = 0f; 
+        Vector3 targetDirection =
+            transform.position - camTransform.position;
+
+        targetDirection.y = 0f;
 
         Quaternion startRotation = camTransform.rotation;
-        Quaternion targetRotation = Quaternion.LookRotation(targetDirection);
 
-        float duration = 0.2f; 
+        Quaternion targetRotation =
+            Quaternion.LookRotation(targetDirection);
+
+        float duration = 0.2f;
         float elapsed = 0f;
 
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
+
             float t = elapsed / duration;
 
-            camTransform.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+            camTransform.rotation =
+                Quaternion.Slerp(startRotation, targetRotation, t);
+
             yield return null;
         }
 
         camTransform.rotation = targetRotation;
 
-        // TODO: Trigger your jumpscare animation / audio / Load Game Over scene here
-        // Invoke("LoadGameOver", 2f); 
+        // Trigger jumpscare animation/audio here.
     }
 
     public void SetHour(int hour)
     {
         currentHour = hour;
+
         UpdateAILevel();
     }
 
