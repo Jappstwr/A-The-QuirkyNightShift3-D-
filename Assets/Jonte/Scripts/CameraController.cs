@@ -43,6 +43,7 @@ public class CameraController : MonoBehaviour
     public GameObject E;
     public GameObject CrossHair;
     [SerializeField] GameObject MainCamera;
+    [SerializeField] GameObject VhsEffect; 
 
     //[Header("RolfTrap Script")]
     //[SerializeField] private RolfTrapBehavior rolfTrap; 
@@ -264,6 +265,7 @@ public class CameraController : MonoBehaviour
     }
     public void OpenCameras()
     {
+        VhsEffect.SetActive(true); 
         MainCamera.SetActive(false);
         CamerassssHolder.SetActive(true);
 
@@ -320,8 +322,8 @@ public class CameraController : MonoBehaviour
         {
             overloadButton.SetActive(false);
         }
-           
 
+        VhsEffect.SetActive(false);
         CamerassssHolder.SetActive(false);
         Interact.SetActive(true);
         CrossHair.SetActive(true);
