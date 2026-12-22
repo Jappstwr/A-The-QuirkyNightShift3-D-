@@ -34,6 +34,7 @@ public class RolfTrapBehavior : MonoBehaviour
     [Header("Attack Settings")]
     [SerializeField] private int attackChance = 20;
     [SerializeField] private float attackCheckInterval = 1f;
+    [SerializeField] public float aggressionCounter = 0;  
 
     [Header("Retreat Settings")]
     [SerializeField] private float retreatCooldown = 3f;
@@ -93,6 +94,19 @@ public class RolfTrapBehavior : MonoBehaviour
         if (currentWaypoint == null || cameraController == null)
         {
             return;
+        }
+
+        if (cameraController.overLoading)
+        {
+            aggressionCounter += 1f;
+
+            cameraController.overLoading = false; 
+        }
+        if (cameraController.repairCams)
+        {
+            aggressionCounter += 0.5f;
+
+            cameraController.repairCams = false; 
         }
 
         aiTimer += Time.deltaTime;
@@ -221,9 +235,9 @@ public class RolfTrapBehavior : MonoBehaviour
 
         routeIndex = 0;
 
-        int choice = Random.Range(0, 2);
+        int choice = Random.Range(0, 4);
 
-        if (choice == 0)
+        if (choice == 0 && aggressionCounter >= 2)
         {
             Debug.Log("Rolf chose the MAIN HALL route.");
 
@@ -255,9 +269,9 @@ public class RolfTrapBehavior : MonoBehaviour
 
         Debug.Log("Rolf is choosing a route through the Long Hallway.");
 
-        int choice = Random.Range(0, 2);
+        int choice = Random.Range(0, 4);
 
-        if (choice == 0)
+        if (choice == 0 && aggressionCounter >= 4)
         {
             Debug.Log("Rolf chose the VENT route.");
 
