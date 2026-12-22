@@ -2023,7 +2023,7 @@ GameObject:
   - component: {fileID: 372554019}
   - component: {fileID: 372554018}
   m_Layer: 0
-  m_Name: MelvinDescription
+  m_Name: CarlDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2068,7 +2068,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main menu theme
+  m_text: Ending Theme
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
   m_sharedMaterial: {fileID: -2975367000553253248, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
@@ -2222,12 +2222,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   soundEffectObject: {fileID: 2873808698605136375, guid: c2aeba1f0812e4f4a85c5c42ea555d19, type: 3}
-  computerSource: {fileID: 0}
-  ambienceSource: {fileID: 0}
-  flashlightSource: {fileID: 0}
-  computerLoop: {fileID: 8300000, guid: 7f36bb62df1a0f24c97f101e0a7e707e, type: 3}
-  ambienceLoop: {fileID: 8300000, guid: f329fe1fdf26a3c4ea3f260406a7dccc, type: 3}
-  flashlightLoop: {fileID: 8300000, guid: 763c9f6c77a281649af37401277abf5a, type: 3}
 --- !u!4 &409594752
 Transform:
   m_ObjectHideFlags: 0
@@ -3111,7 +3105,7 @@ GameObject:
   - component: {fileID: 614597638}
   - component: {fileID: 614597637}
   m_Layer: 0
-  m_Name: MelvinDescription
+  m_Name: UncDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3156,7 +3150,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Voice of Rolftrap
+  m_text: 'Main Menu Theme
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
   m_sharedMaterial: {fileID: -2975367000553253248, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
@@ -3596,7 +3592,7 @@ GameObject:
   - component: {fileID: 693544954}
   - component: {fileID: 693544953}
   m_Layer: 0
-  m_Name: UncText
+  m_Name: CarlText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3686,7 +3682,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Christian Romedahl
+  m_text: 'Carl Wessbo
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
   m_sharedMaterial: {fileID: -2975367000553253248, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
@@ -4796,7 +4794,7 @@ GameObject:
   - component: {fileID: 1285539766}
   - component: {fileID: 1285539765}
   m_Layer: 0
-  m_Name: MelvinText
+  m_Name: UncText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4886,7 +4884,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Melvin Abrahamsson
+  m_text: Christian Romedahl
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
   m_sharedMaterial: {fileID: -2975367000553253248, guid: 1bd694a72f32ccb48ab40dbde9bbc701, type: 2}
@@ -6863,7 +6861,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1671750572
 Transform:
   m_ObjectHideFlags: 0

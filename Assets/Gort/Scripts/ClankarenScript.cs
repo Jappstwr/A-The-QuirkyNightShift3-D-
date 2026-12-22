@@ -19,6 +19,8 @@ public class ClankarenScript : MonoBehaviour
 
     public GameObject Clankaren;
     public int AILevel;
+    public bool IsActiveThisNight;
+    public int Night;
 
     public Transform HiddenPosition;
     public Transform ActivePosition;
@@ -34,6 +36,33 @@ public class ClankarenScript : MonoBehaviour
     public float ScareTimer;
     void Start()
     {
+        //Night = IDK
+        AILevel = 0;
+        if (Night == 1)
+        {
+            IsActiveThisNight = false;
+        }
+        else if (Night == 2)
+        {
+            AILevel = 1;
+            IsActiveThisNight = true;
+        }
+        else if (Night == 3)
+        {
+            AILevel = 2;
+            IsActiveThisNight = true;
+        }
+        else if (Night == 4)
+        {
+            AILevel = 4;
+            IsActiveThisNight = true;
+        }
+        else if (Night == 5)
+        {
+            AILevel = 10;
+            IsActiveThisNight = true;
+        }
+
         currentState = ClankarenState.HiddenState;
         OpportunityTimer = OpportunityValue;
         AILevel = 7;
@@ -131,7 +160,13 @@ public class ClankarenScript : MonoBehaviour
             }
         }
     }
-
+    public void AddAILevel()
+    {
+        if (IsActiveThisNight)
+        {
+            AILevel += 3;
+        }
+    }
     public void AddEffect()
     {
         //Ironno what to do here bourit
