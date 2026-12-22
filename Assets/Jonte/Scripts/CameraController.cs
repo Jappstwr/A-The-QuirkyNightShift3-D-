@@ -31,6 +31,8 @@ public class CameraController : MonoBehaviour
     [Header("Overload Settings")]
     [SerializeField] private float overloadIntensity = 100000f;
     [SerializeField] private float overloadDuration = 1.5f;
+    [SerializeField] public bool overLoading;
+    [SerializeField] public bool repairCams;
 
     [Header("References")]
     [SerializeField] private FuseBox fusebox;
@@ -40,8 +42,10 @@ public class CameraController : MonoBehaviour
     public GameObject Interact;
     public GameObject E;
     public GameObject CrossHair;
-    [SerializeField] GameObject MainCamera; 
+    [SerializeField] GameObject MainCamera;
 
+    //[Header("RolfTrap Script")]
+    //[SerializeField] private RolfTrapBehavior rolfTrap; 
 
     void Start()
     {
@@ -121,6 +125,8 @@ public class CameraController : MonoBehaviour
 
         cam.isOverloading = true;
 
+        overLoading = true; 
+
         UpdateOverloadButton();
 
         Debug.Log("OVERLOADING: " + cam.cameraRoom);
@@ -146,6 +152,8 @@ public class CameraController : MonoBehaviour
 
         cam.isBroken = true;
         cam.isOverloading = false;
+        overLoading = false;
+        repairCams = false; 
 
         Debug.Log(cam.fuseColor);
 
@@ -177,7 +185,7 @@ public class CameraController : MonoBehaviour
 
 
         cam.isBroken = false;
-
+        repairCams = true; 
 
         UpdateOverloadButton();
 
@@ -187,7 +195,9 @@ public class CameraController : MonoBehaviour
     private void UpdateOverloadButton()
     {
         if (overloadButton == null)
-            return;
+        {
+             return;
+        }
 
         bool canShow = false;
 
