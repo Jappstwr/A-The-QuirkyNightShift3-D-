@@ -5553,6 +5553,7 @@ MonoBehaviour:
   aggressionCounter: 0
   retreatCooldown: 3
   currentHour: 12
+  vhsGlitch: {fileID: 1074143582}
 --- !u!1 &637483997
 GameObject:
   m_ObjectHideFlags: 0
@@ -11409,6 +11410,58 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5571355252391347569, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &1074143581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1074143583}
+  - component: {fileID: 1074143582}
+  m_Layer: 0
+  m_Name: VHSDisruptionHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1074143582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074143581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc8bec560d57c954db366041ec05207f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  vhsVolume: {fileID: 1802010683}
+  fadeInDuration: 0.05
+  glitchHoldDuration: 0.08
+  fadeOutDuration: 0.22
+  bloomMultiplier: 3
+  chromaticPeak: 0.9
+  filmGrainPeak: 0.9
+  vignettePeak: 0.7
+--- !u!4 &1074143583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074143581}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.19079, y: 6.59096, z: -2.52307}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1082450280 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7103153012782714218, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -21363,6 +21416,7 @@ MonoBehaviour:
   CrossHair: {fileID: 1331068961}
   MainCamera: {fileID: 905250146}
   VhsEffect: {fileID: 1802010682}
+  vhsGlitch: {fileID: 1074143582}
 --- !u!1 &2124731185 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4406072908233387757, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -21673,3 +21727,4 @@ SceneRoots:
   - {fileID: 51843743}
   - {fileID: 1740517954}
   - {fileID: 1982569362}
+  - {fileID: 1074143583}

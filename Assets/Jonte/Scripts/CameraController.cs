@@ -43,7 +43,9 @@ public class CameraController : MonoBehaviour
     public GameObject E;
     public GameObject CrossHair;
     [SerializeField] GameObject MainCamera;
-    [SerializeField] GameObject VhsEffect; 
+    [SerializeField] GameObject VhsEffect;
+
+    [SerializeField] private VhsGlitchEffect vhsGlitch;
 
     //[Header("RolfTrap Script")]
     //[SerializeField] private RolfTrapBehavior rolfTrap; 
@@ -98,6 +100,11 @@ public class CameraController : MonoBehaviour
         newCamera.camera.enabled = true;
 
         isCameraOpen = true;
+
+        if (isCameraOpen && vhsGlitch != null)
+        {
+            vhsGlitch.TriggerGlitch();
+        }
 
         UpdateOverloadButton();
 

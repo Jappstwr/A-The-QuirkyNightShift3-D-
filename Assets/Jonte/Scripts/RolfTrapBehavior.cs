@@ -55,6 +55,8 @@ public class RolfTrapBehavior : MonoBehaviour
 
     [SerializeField] private int currentHour = 12;
 
+    [SerializeField] private VhsGlitchEffect vhsGlitch;
+
 
     void Start()
     {
@@ -166,6 +168,11 @@ public class RolfTrapBehavior : MonoBehaviour
         currentWaypoint = waypoint;
 
         transform.position = waypoint.transform.position;
+
+        if (cameraController.isCameraOpen && vhsGlitch != null)
+        {
+            vhsGlitch.TriggerGlitch();
+        }
 
         Debug.Log("Rolf entered: " + waypoint.name);
 
