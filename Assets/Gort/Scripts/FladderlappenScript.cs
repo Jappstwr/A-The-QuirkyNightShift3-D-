@@ -19,6 +19,8 @@ public class FladderlappenScript : MonoBehaviour
 
     public GameObject Fladderlappen;
     public int AILevel;
+    public bool IsActiveThisNight;
+    public int Night;
 
     public Transform HiddenPosition;
     public Transform ActivePosition;
@@ -38,6 +40,32 @@ public class FladderlappenScript : MonoBehaviour
     public float DeathTimer;
     void Start()
     {
+        //Night = IDK
+        AILevel = 0;
+        if (Night == 1)
+        {
+            IsActiveThisNight = false;
+        }
+        else if (Night == 2)
+        {
+            IsActiveThisNight = false;
+        }
+        else if (Night == 3)
+        {
+            AILevel = 2;
+            IsActiveThisNight = true;
+        }
+        else if (Night == 4)
+        {
+            AILevel = 5;
+            IsActiveThisNight = true;
+        }
+        else if (Night == 5)
+        {
+            AILevel = 11;
+            IsActiveThisNight = true;
+        }
+
         currentState = FladderlappenState.HiddenState;
         OpportunityTimer = OpportunityValue;
         AILevel = 7;
@@ -160,7 +188,13 @@ public class FladderlappenScript : MonoBehaviour
             DeathTimer = deathValue;
         }
     }
-
+    public void AddAILevel()
+    {
+        if (IsActiveThisNight)
+        {
+            AILevel += 3;
+        }
+    }
     public void AddEffect()
     {
         //Ironno what to do here bourit
