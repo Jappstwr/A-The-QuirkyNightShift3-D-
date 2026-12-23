@@ -31,6 +31,15 @@ public class VhsGlitchEffect : MonoBehaviour
 
     private Coroutine glitchCoroutine;
 
+    [Header("Kloker Distortion")]
+    [SerializeField] private float klokerBloom = 2f;
+    [SerializeField] private float klokerChromatic = 0.6f;
+    [SerializeField] private float klokerGrain = 0.8f;
+    [SerializeField] private float klokerVignette = 0.6f;
+
+    private float klokerStrength;
+    private float glitchStrength;
+
     void Awake()
     {
         if (vhsVolume == null)
@@ -47,22 +56,32 @@ public class VhsGlitchEffect : MonoBehaviour
         profile.TryGet(out vignette);
 
         if (bloom != null)
+        {
             originalBloom = bloom.intensity.value;
+        }
 
         if (chromatic != null)
+        {
             originalChromatic = chromatic.intensity.value;
+        }
 
         if (grain != null)
+        {
             originalGrain = grain.intensity.value;
+        }
 
         if (vignette != null)
+        {
             originalVignette = vignette.intensity.value;
+        }
     }
 
     public void TriggerGlitch()
     {
         if (vhsVolume == null)
+        {
             return;
+        }
 
         if (glitchCoroutine != null)
         {
@@ -111,32 +130,38 @@ public class VhsGlitchEffect : MonoBehaviour
 
     void ApplyGlitch(float strength)
     {
+        glitchStrength = strength;
+        ApplyCombinedEffect();
+    }
+
+    void ApplyCombinedEffect()
+    {
+        float strength = Mathf.Max(glitchStrength, klokerStrength);
+
         if (bloom != null)
         {
-            bloom.intensity.value =
-                Mathf.Lerp(originalBloom,
-                originalBloom * bloomMultiplier, strength);
+            bloom.intensity.value = Mathf.Lerp(originalBloom, klokerBloom, strength);
         }
 
         if (chromatic != null)
         {
-            chromatic.intensity.value =
-                Mathf.Lerp(originalChromatic,
-                chromaticPeak, strength);
+            chromatic.intensity.value = Mathf.Lerp(originalChromatic, klokerChromatic, strength);
         }
 
         if (grain != null)
         {
-            grain.intensity.value =
-                Mathf.Lerp(originalGrain,
-                filmGrainPeak, strength);
+            grain.intensity.value = Mathf.Lerp(originalGrain, klokerGrain, strength);
         }
 
         if (vignette != null)
         {
-            vignette.intensity.value =
-                Mathf.Lerp(originalVignette,
-                vignettePeak, strength);
+            vignette.intensity.value = Mathf.Lerp(originalVignette, klokerVignette, strength);
         }
+    }
+  
+    public void SetKlokerDistortion(float strength)
+    {
+        klokerStrength = Mathf.Clamp01(strength);
+        ApplyCombinedEffect();
     }
 }

@@ -18,6 +18,9 @@ public class CameraController : MonoBehaviour
         [HideInInspector] public bool isBroken = false;
         [HideInInspector] public bool isOverloading = false;
         [HideInInspector] public float[] originalIntensities;
+
+        [Header("Kloker Settings")]
+        [HideInInspector] public bool isKlokerDisabled = false;
     }
 
     [Header("Camera Setup")]
@@ -25,7 +28,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private int startingCameraIndex = 0;
 
     [Header("Camera State")]
-    private int activeCamera = 0;
+    private int activeCamera = -1;
     public bool isCameraOpen = false;
 
     [Header("Overload Settings")]
@@ -42,18 +45,31 @@ public class CameraController : MonoBehaviour
     public GameObject Interact;
     public GameObject E;
     public GameObject CrossHair;
-    [SerializeField] GameObject MainCamera;
-    [SerializeField] GameObject VhsEffect;
 
+    [SerializeField] private GameObject MainCamera;
+    [SerializeField] private GameObject VhsEffect;
+
+    [Header("Kloker Effects")]
+    [SerializeField] private GameObject klokerStaticEffect;
     [SerializeField] private VhsGlitchEffect vhsGlitch;
 
-    //[Header("RolfTrap Script")]
-    //[SerializeField] private RolfTrapBehavior rolfTrap; 
 
     void Start()
     {
+        // Save the original light intensities.
         foreach (CameraRoom cam in Cameras)
         {
+            if (cam == null)
+            {
+                continue;
+            }
+
+            if (cam.roomLights == null)
+            {
+                cam.originalIntensities = new float[0];
+                continue;
+            }
+
             cam.originalIntensities = new float[cam.roomLights.Length];
 
             for (int i = 0; i < cam.roomLights.Length; i++)
@@ -67,31 +83,30 @@ public class CameraController : MonoBehaviour
 
         CloseCameras();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void SwitchCameras(int cameraIndex)
     {
-        if (cameraIndex < 0 || cameraIndex >= Cameras.Length)
-        {
-             return;
-        }
-           
-
-        CameraRoom newCamera = Cameras[cameraIndex];
-
-        if (newCamera.camera == null)
+        if (Cameras == null ||
+            cameraIndex < 0 ||
+            cameraIndex >= Cameras.Length)
         {
             return;
         }
 
-        if (activeCamera >= 0)
+        CameraRoom newCamera = Cameras[cameraIndex];
+
+        if (newCamera == null || newCamera.camera == null)
         {
-            Cameras[activeCamera].camera.enabled = false;
-            Cameras[activeCamera].camera.gameObject.SetActive(false);
+            return;
+        }
+
+        if (activeCamera >= 0 && activeCamera < Cameras.Length)
+        {
+            if (Cameras[activeCamera] != null &&
+                Cameras[activeCamera].camera != null)
+            {
+                Cameras[activeCamera].camera.enabled = false;
+                Cameras[activeCamera].camera.gameObject.SetActive(false);
+            }
         }
 
         activeCamera = cameraIndex;
@@ -101,7 +116,8 @@ public class CameraController : MonoBehaviour
 
         isCameraOpen = true;
 
-        if (isCameraOpen && vhsGlitch != null)
+        // Normal camera-switch glitch.
+        if (vhsGlitch != null)
         {
             vhsGlitch.TriggerGlitch();
         }
@@ -109,61 +125,171 @@ public class CameraController : MonoBehaviour
         UpdateOverloadButton();
 
         Debug.Log("Camera opened: " + newCamera.cameraRoom);
+    }
 
+
+    public void OpenCameras()
+    {
+        if (VhsEffect != null)
+        {
+            VhsEffect.SetActive(true);
+        }
+
+        if (MainCamera != null)
+        {
+            MainCamera.SetActive(false);
+        }
+
+        if (CamerassssHolder != null)
+        {
+            CamerassssHolder.SetActive(true);
+        }
+
+        if (Interact != null)
+        {
+            Interact.SetActive(false);
+        }
+
+        if (E != null)
+        {
+            E.SetActive(false);
+        }
+
+        if (CrossHair != null)
+        {
+            CrossHair.SetActive(false);
+        }
+
+        SwitchCameras(startingCameraIndex);
+    }
+
+
+    public void CloseCameras()
+    {
+        if (Cameras != null)
+        {
+            foreach (CameraRoom cam in Cameras)
+            {
+                if (cam != null && cam.camera != null)
+                {
+                    cam.camera.enabled = false;
+                    cam.camera.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        activeCamera = -1;
+        isCameraOpen = false;
+
+        if (overloadButton != null)
+        {
+            overloadButton.SetActive(false);
+        }
+
+        if (VhsEffect != null)
+        {
+            VhsEffect.SetActive(false);
+        }
+
+        if (CamerassssHolder != null)
+        {
+            CamerassssHolder.SetActive(false);
+        }
+
+        if (Interact != null)
+        {
+            Interact.SetActive(true);
+        }
+
+        //if (E != null)
+        //{
+        //    E.SetActive(true);
+        //}
+
+        if (CrossHair != null)
+        {
+            CrossHair.SetActive(true);
+        }
+
+        if (MainCamera != null)
+        {
+            MainCamera.SetActive(true);
+        }
+
+        if (klokerStaticEffect != null)
+        {
+            klokerStaticEffect.SetActive(false);
+        }
     }
     public void OverloadActiveCamera()
     {
-        if (activeCamera < 0)
+        if (activeCamera < 0 || activeCamera >= Cameras.Length)
+        {
             return;
+        }
 
         CameraRoom cam = Cameras[activeCamera];
 
-        if (!cam.canOverload || cam.isBroken || cam.isOverloading)
+        if (cam == null)
+        {
             return;
+        }
+
+        if (!cam.canOverload || cam.isBroken || cam.isOverloading)
+        {
+            return;
+        }
 
         if (fusebox == null || !fusebox.CanUseFuse(cam.fuseColor))
+        {
             return;
+        }
 
         StartCoroutine(OverloadRoutine(activeCamera));
     }
+
 
     private IEnumerator OverloadRoutine(int cameraIndex)
     {
         CameraRoom cam = Cameras[cameraIndex];
 
         cam.isOverloading = true;
-
-        overLoading = true; 
+        overLoading = true;
 
         UpdateOverloadButton();
 
         Debug.Log("OVERLOADING: " + cam.cameraRoom);
 
-        foreach (Light roomLight in cam.roomLights)
+        if (cam.roomLights != null)
         {
-            if (roomLight != null)
+            foreach (Light roomLight in cam.roomLights)
             {
-                roomLight.enabled = true;
-                roomLight.intensity = overloadIntensity;
+                if (roomLight != null)
+                {
+                    roomLight.enabled = true;
+                    roomLight.intensity = overloadIntensity;
+                }
             }
         }
 
         yield return new WaitForSeconds(overloadDuration);
 
-        foreach (Light roomLight in cam.roomLights)
+        if (cam.roomLights != null)
         {
-            if (roomLight != null)
+            foreach (Light roomLight in cam.roomLights)
             {
-                roomLight.enabled = false;
+                if (roomLight != null)
+                {
+                    roomLight.enabled = false;
+                }
             }
         }
 
         cam.isBroken = true;
         cam.isOverloading = false;
-        overLoading = false;
-        repairCams = false; 
 
-        Debug.Log(cam.fuseColor);
+        overLoading = false;
+        repairCams = false;
 
         fusebox.DisableFuse(cam.fuseColor);
 
@@ -172,56 +298,74 @@ public class CameraController : MonoBehaviour
         Debug.Log("Room lights disabled. Fuse used: " + cam.fuseColor);
     }
 
+
     public void RepairCamera(int cameraIndex)
     {
         if (cameraIndex < 0 || cameraIndex >= Cameras.Length)
+        {
             return;
+        }
 
         CameraRoom cam = Cameras[cameraIndex];
 
-        if (!cam.isBroken)
-            return;
-
-        for (int i = 0; i < cam.roomLights.Length; i++)
+        if (cam == null || !cam.isBroken)
         {
-            if (cam.roomLights[i] != null)
+            return;
+        }
+
+        if (cam.roomLights != null)
+        {
+            for (int i = 0; i < cam.roomLights.Length; i++)
             {
-                cam.roomLights[i].enabled = true;
-                cam.roomLights[i].intensity = cam.originalIntensities[i];
+                if (cam.roomLights[i] != null)
+                {
+                    cam.roomLights[i].enabled = true;
+
+                    if (cam.originalIntensities != null &&
+                        i < cam.originalIntensities.Length)
+                    {
+                        cam.roomLights[i].intensity =
+                            cam.originalIntensities[i];
+                    }
+                }
             }
         }
 
-
         cam.isBroken = false;
-        repairCams = true; 
+        repairCams = true;
 
         UpdateOverloadButton();
 
         Debug.Log("Camera repaired: " + cam.cameraRoom);
     }
 
+
     private void UpdateOverloadButton()
     {
         if (overloadButton == null)
         {
-             return;
+            return;
         }
 
         bool canShow = false;
 
-        if (activeCamera >= 0)
+        if (activeCamera >= 0 && activeCamera < Cameras.Length)
         {
             CameraRoom cam = Cameras[activeCamera];
 
-            canShow = cam.canOverload &&
-                      !cam.isBroken &&
-                      !cam.isOverloading &&
-                      fusebox != null &&
-                      fusebox.CanUseFuse(cam.fuseColor);
+            if (cam != null)
+            {
+                canShow = cam.canOverload &&
+                          !cam.isBroken &&
+                          !cam.isOverloading &&
+                          fusebox != null &&
+                          fusebox.CanUseFuse(cam.fuseColor);
+            }
         }
 
         overloadButton.SetActive(canShow);
     }
+
     public void RepairCameraForFuse(string fuseColor)
     {
         if (fusebox == null)
@@ -236,7 +380,8 @@ public class CameraController : MonoBehaviour
 
         for (int i = 0; i < Cameras.Length; i++)
         {
-            if (Cameras[i].fuseColor == fuseColor &&
+            if (Cameras[i] != null &&
+                Cameras[i].fuseColor == fuseColor &&
                 Cameras[i].isBroken)
             {
                 RepairCamera(i);
@@ -246,6 +391,7 @@ public class CameraController : MonoBehaviour
 
         Debug.LogWarning("No broken camera uses the " + fuseColor + " fuse.");
     }
+
     public bool IsRoomOverloading(int roomIndex)
     {
         if (roomIndex < 0 || roomIndex >= Cameras.Length)
@@ -253,6 +399,21 @@ public class CameraController : MonoBehaviour
 
         return Cameras[roomIndex].isOverloading;
     }
+
+
+    public bool IsRoomOverloading(string roomName)
+    {
+        foreach (CameraRoom cam in Cameras)
+        {
+            if (cam != null && cam.cameraRoom == roomName)
+            {
+                return cam.isOverloading;
+            }
+        }
+
+        return false;
+    }
+
 
     public Transform GetRoomCamera(int roomIndex)
     {
@@ -262,7 +423,8 @@ public class CameraController : MonoBehaviour
             return null;
         }
 
-        if (Cameras[roomIndex].camera == null)
+        if (Cameras[roomIndex] == null ||
+            Cameras[roomIndex].camera == null)
         {
             Debug.LogWarning("No camera assigned at index: " + roomIndex);
             return null;
@@ -270,36 +432,11 @@ public class CameraController : MonoBehaviour
 
         return Cameras[roomIndex].camera.transform;
     }
-    public void OpenCameras()
-    {
-        VhsEffect.SetActive(true); 
-        MainCamera.SetActive(false);
-        CamerassssHolder.SetActive(true);
-
-        SwitchCameras(startingCameraIndex);
-
-        Interact.SetActive(false);
-        E.SetActive(false);
-        CrossHair.SetActive(false);
-    }
-    public bool IsRoomOverloading(string roomName)
-    {
-        foreach (CameraRoom cam in Cameras)
-        {
-            if (cam.cameraRoom == roomName)
-            {
-                return cam.isOverloading;
-            }
-        }
-
-        return false;
-    }
-
     public Transform GetRoomCamera(string roomName)
     {
         foreach (CameraRoom cam in Cameras)
         {
-            if (cam.cameraRoom == roomName)
+            if (cam != null && cam.cameraRoom == roomName)
             {
                 if (cam.camera != null)
                 {
@@ -310,32 +447,68 @@ public class CameraController : MonoBehaviour
 
         return null;
     }
-    public void CloseCameras()
+
+    public bool IsKlokerCameraDisabled(int cameraIndex)
     {
-        foreach (CameraRoom cam in Cameras)
+        if (cameraIndex < 0 || cameraIndex >= Cameras.Length)
         {
-            if (cam.camera != null)
-            {
-                cam.camera.enabled = false;
-                cam.camera.gameObject.SetActive(false);
-            }
+            return false;
         }
 
-        activeCamera = -1;
-        isCameraOpen = false;
-
-
-        if (overloadButton != null)
+        if (Cameras[cameraIndex] == null)
         {
-            overloadButton.SetActive(false);
+            return false;
         }
 
-        VhsEffect.SetActive(false);
-        CamerassssHolder.SetActive(false);
-        Interact.SetActive(true);
-        CrossHair.SetActive(true);
-        MainCamera.SetActive(true); 
+        return Cameras[cameraIndex].isKlokerDisabled;
     }
 
-    //fusebox.DisableFuse("green");
+
+    public void DisableKlokerCamera(int cameraIndex, float duration)
+    {
+        if (cameraIndex < 0 || cameraIndex >= Cameras.Length)
+        {
+            return;
+        }
+
+        if (Cameras[cameraIndex] == null)
+        {
+            return;
+        }
+
+
+        if (Cameras[cameraIndex].isKlokerDisabled)
+        {
+            return;
+        }
+
+        StartCoroutine(KlokerDisableRoutine(cameraIndex, duration));
+    }
+
+
+    private IEnumerator KlokerDisableRoutine(int cameraIndex, float duration)
+    {
+        Cameras[cameraIndex].isKlokerDisabled = true;
+
+        Debug.Log("Kloker disabled: " + Cameras[cameraIndex].cameraRoom);
+
+        yield return new WaitForSeconds(duration);
+
+        Cameras[cameraIndex].isKlokerDisabled = false;
+
+        Debug.Log("Kloker restored: " + Cameras[cameraIndex].cameraRoom);
+    }
+
+    public int GetActiveCamera()
+    {
+        return activeCamera;
+    }
+
+
+    public int GetCameraCount()
+    {
+        return Cameras != null ? Cameras.Length : 0;
+    }
 }
+    //fusebox.DisableFuse("green");
+

@@ -21,7 +21,7 @@ public class RolfTrapBehavior : MonoBehaviour
     [Header("Office")]
     [SerializeField] private Waypoints officeWaypoint;
     [SerializeField] private Waypoints jumpscareWaypoint;
-    [SerializeField] private int officeEntryChance = 20;
+    [SerializeField] private int officeEntryChance = 30;
 
     [Header("References")]
     [SerializeField] private CameraController cameraController;
@@ -327,10 +327,7 @@ public class RolfTrapBehavior : MonoBehaviour
     {
         int roll = Random.Range(1, 101);
 
-        Debug.Log(
-            "Rolf Office Roll: " + roll +
-            " / " + officeEntryChance
-        );
+        Debug.Log("Rolf Office Roll: " + roll + " / " + officeEntryChance);
 
         if (roll <= officeEntryChance)
         {
