@@ -5483,7 +5483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c222293202fe2d844b3102fa774259c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  roomIndex: 4
+  roomIndex: 6
   roomLayer: CAM 05
   isDoorWaypoint: 0
   isNormalWaypoint: 1
@@ -5695,6 +5695,8 @@ MonoBehaviour:
   retreatCooldown: 3
   currentHour: 12
   vhsGlitch: {fileID: 1074143582}
+  RolfAppear: {fileID: 8300000, guid: 60aa310fecb0c0b419f2b75ef1ff61d1, type: 3}
+  appearSoundCooldown: 10
 --- !u!1 &637483997
 GameObject:
   m_ObjectHideFlags: 0
@@ -10652,8 +10654,8 @@ MonoBehaviour:
   ventLight: {fileID: 1796704509}
   cameraController: {fileID: 2122591981}
   fleshlight: {fileID: 1952563167}
-  placeFuse: {fileID: 0}
-  missPlaceFuse: {fileID: 0}
+  placeFuse: {fileID: 8300000, guid: b4ec43edd479fd845b2aa94274b34100, type: 3}
+  missPlaceFuse: {fileID: 8300000, guid: 3ca028b480ce0274aa733e10ac2af3e9, type: 3}
 --- !u!65 &964488255
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21001,6 +21003,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3775803973510166222, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
+--- !u!1 &2097178042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2097178044}
+  - component: {fileID: 2097178043}
+  m_Layer: 0
+  m_Name: SoundFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2097178043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097178042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 564ed7b161603b4449dc041ab6968988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  soundEffectObject: {fileID: 2873808698605136375, guid: c2aeba1f0812e4f4a85c5c42ea555d19, type: 3}
+--- !u!4 &2097178044
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097178042}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2098019710 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7711610082809904590, guid: 18f9f39203f7c6049b40dd3858b893b2, type: 3}
@@ -22137,3 +22184,4 @@ SceneRoots:
   - {fileID: 1740517954}
   - {fileID: 1982569362}
   - {fileID: 1074143583}
+  - {fileID: 2097178044}

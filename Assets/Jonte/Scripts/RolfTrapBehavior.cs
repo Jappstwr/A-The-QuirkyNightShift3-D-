@@ -34,7 +34,7 @@ public class RolfTrapBehavior : MonoBehaviour
     [Header("Attack Settings")]
     [SerializeField] private int attackChance = 20;
     [SerializeField] private float attackCheckInterval = 1f;
-    [SerializeField] public float aggressionCounter = 0;  
+    [SerializeField] public float aggressionCounter = 0;
 
     [Header("Retreat Settings")]
     [SerializeField] private float retreatCooldown = 3f;
@@ -55,7 +55,17 @@ public class RolfTrapBehavior : MonoBehaviour
 
     [SerializeField] private int currentHour = 12;
 
+    [Header("VHS Glitch Script")]
     [SerializeField] private VhsGlitchEffect vhsGlitch;
+
+    [Header("Sound Effects")]
+    public AudioClip RolfAppear;
+    //public AudioClip RolfJumpscare; 
+    //public AudioClip RolfVoice01; 
+
+    [Header("Appear Sound")]
+    [SerializeField] private float appearSoundCooldown = 5f;
+    private float appearSoundTimer;
 
 
     void Start()
@@ -112,6 +122,11 @@ public class RolfTrapBehavior : MonoBehaviour
         }
 
         aiTimer += Time.deltaTime;
+
+        if (appearSoundTimer > 0f)
+        {
+            appearSoundTimer -= Time.deltaTime;
+        }
 
         if (aiTimer >= 180f)
         {
@@ -172,6 +187,11 @@ public class RolfTrapBehavior : MonoBehaviour
         if (cameraController.isCameraOpen && vhsGlitch != null)
         {
             vhsGlitch.TriggerGlitch();
+        }
+
+        if (cameraController.isCameraOpen && cameraController.GetActiveCamera() == waypoint.roomIndex)
+        {
+            PlayAppearSound();
         }
 
         Debug.Log("Rolf entered: " + waypoint.name);
@@ -520,7 +540,46 @@ public class RolfTrapBehavior : MonoBehaviour
 
         // Trigger jumpscare animation/audio here.
     }
+    private void OnEnable()
+    {
+        if (cameraController != null)
+        {
+            cameraController.OnCameraChanged += HandleCameraChanged;
+        }
+    }
 
+    private void OnDisable()
+    {
+        if (cameraController != null)
+        {
+            cameraController.OnCameraChanged -= HandleCameraChanged;
+        }
+    }
+
+    private void HandleCameraChanged(int cameraIndex)
+    {
+        if (currentWaypoint == null)
+        {
+            return;
+        } 
+
+        if (currentWaypoint.roomIndex == cameraIndex)
+        {
+            PlayAppearSound();   
+        }
+    }
+
+    private void PlayAppearSound()
+    {
+        if (RolfAppear == null || appearSoundTimer > 0f)
+        {
+            return;
+        }
+
+        SoundFXScript.Instance.PlaySoundEffect(RolfAppear, 1f);
+
+        appearSoundTimer = appearSoundCooldown;
+    }
     public void SetHour(int hour)
     {
         currentHour = hour;

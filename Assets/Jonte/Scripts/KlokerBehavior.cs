@@ -326,12 +326,7 @@ public class KlokerBehavior : MonoBehaviour
         Debug.Log("Kloker model is hidden!");
     }
 
-    //public void SetAILevel(int newLevel)
-    //{
-    //    aiLevel = Mathf.Clamp(newLevel, 0, 21);
-
-    //    Debug.Log("Kloker AI Level: " + aiLevel);
-    //}
+    
 
     void LookAtCamera(int roomIndex)
     {

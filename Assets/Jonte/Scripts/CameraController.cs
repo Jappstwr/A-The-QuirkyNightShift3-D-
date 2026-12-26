@@ -23,6 +23,8 @@ public class CameraController : MonoBehaviour
         [HideInInspector] public bool isKlokerDisabled = false;
     }
 
+    public event System.Action<int> OnCameraChanged;
+
     [Header("Camera Setup")]
     [SerializeField] private CameraRoom[] Cameras;
     [SerializeField] private int startingCameraIndex = 0;
@@ -110,6 +112,8 @@ public class CameraController : MonoBehaviour
         }
 
         activeCamera = cameraIndex;
+
+        OnCameraChanged?.Invoke(activeCamera);
 
         newCamera.camera.gameObject.SetActive(true);
         newCamera.camera.enabled = true;
